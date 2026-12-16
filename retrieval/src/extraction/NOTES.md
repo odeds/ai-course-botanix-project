@@ -13,3 +13,9 @@ Run `npm test -- src/extraction/schema.test.ts` and `npm run typecheck` from `re
 The dictionary defines the 15 planned business predicates and their allowed role kinds, modalities, categories and numeric units. Run structural parsing first, then call validatePredicate for each claim. This keeps raw model output inspectable and separates shape validation from domain rules. Monthly quantities use seed or kg per month; planning yield uses kg per 100 seeds with seed input and fresh output. These are proposed domain conventions, not verified facts. Unknown product on a complaint and unknown delivery quantity are allowed. Context is optional, so customer-specific claims may still need evidence review. A courier departure is not proof of collection. Date normalization, evidence verification, predicate entailment, incident deduplication and integration into the extraction pipeline remain pending.
 
 Run `npm test -- src/extraction/predicates.test.ts` from `retrieval/`.
+
+## Commit 3 — Knowledge extraction prompt
+
+buildExtractionPrompt is a pure function returning version, system instructions and a JSON user payload containing the complete email thread. The dictionary is serialized directly so role and unit guidance stays synchronized. One synthetic few-shot example demonstrates output shape without leaking assignment answers; tests validate it with both existing validators. Exact quotes and uncertain dates are preserved, and email content is treated as untrusted data. Role separation and prompting reduce injection risk but do not guarantee safety or factual correctness. No model call, provider-specific JSON schema, runtime evidence validation or persistence yet. Output field guidance is manual and must stay aligned with schema.ts. Bump the prompt version when instructions or dictionary change; future cache keys should also include the effective prompt hash.
+
+Run `npm test -- src/extraction/prompt.test.ts` and `npm run typecheck` from `retrieval/`.

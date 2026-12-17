@@ -1,5 +1,11 @@
 import { z } from 'zod';
-import type { DocumentEmbedder } from './vector.js';
+import { validateVector, type DocumentEmbedder } from './vector.js';
+
+const OFFICIAL_BASE = 'https://api.openai.com/v1';
+function officialBase(value: string): string {
+  if (value.replace(/\/+$/, '') !== OFFICIAL_BASE) throw new Error('OPENAI_BASE_URL must be the official HTTPS OpenAI endpoint');
+  return OFFICIAL_BASE;
+}
 
 export interface OpenAIConfig {
   apiKey: string | undefined; // only needed when something has to be embedded
@@ -12,7 +18,7 @@ export function openAIConfigFromEnv(env: NodeJS.ProcessEnv = process.env): OpenA
   return {
     apiKey: env.OPENAI_API_KEY?.trim() || undefined,
     model: env.EMBEDDING_MODEL?.trim() || 'text-embedding-3-small',
-    baseUrl: (env.OPENAI_BASE_URL?.trim() || 'https://api.openai.com/v1').replace(/\/+$/, ''),
+    baseUrl: officialBase(env.OPENAI_BASE_URL?.trim() || OFFICIAL_BASE),
   };
 }
 
@@ -35,10 +41,12 @@ const EmbeddingResponseSchema = z.object({
 
 /** Questions and emails both go through here, so they always use the same model. */
 export function createOpenAIEmbedder(config: OpenAIConfig, fetchFn: typeof fetch = fetch): DocumentEmbedder {
+  const baseUrl = officialBase(config.baseUrl);
   async function embedMany(texts: string[]) {
     if (!config.apiKey) throw new Error('OPENAI_API_KEY is not set (see .env.example)');
-    const response = await fetchFn(`${config.baseUrl}/embeddings`, {
+    const response = await fetchFn(`${baseUrl}/embeddings`, {
       method: 'POST',
+      redirect: 'error',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${config.apiKey}` },
       body: JSON.stringify({ model: config.model, input: texts, encoding_format: 'float' }),
       signal: AbortSignal.timeout(30_000),
@@ -50,7 +58,9 @@ export function createOpenAIEmbedder(config: OpenAIConfig, fetchFn: typeof fetch
     if (data.length !== texts.length || vectors.includes(undefined)) {
       throw new Error(`OpenAI returned ${data.length} embeddings for ${texts.length} texts`);
     }
-    return { vectors: vectors as number[][], tokens: usage?.prompt_tokens ?? null };
+    const ordered = vectors as number[][];
+    for (const vector of ordered) validateVector(vector, ordered[0].length);
+    return { vectors: ordered, tokens: usage?.prompt_tokens ?? null };
   }
 
   return {

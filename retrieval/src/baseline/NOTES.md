@@ -113,3 +113,7 @@ We kept OpenAI because of the Selssen question. Three questions are a hint, not 
 **One failure and its fix:** Vitest runs test files in parallel, but the import test wipes the same test database this module's Neo4j test uses. With a database configured they could break each other, so `npm test` now runs files one at a time.
 
 **Not done:** rank fusion (optional in the plan). Two questions are too few to show whether it helps; the question set in 06 would be a better test.
+
+## Review fixes
+
+Retriever output is rejected if it exceeds topK, duplicates IDs or contains nonfinite scores. Embedding vectors are validated for dimensions, finite components and nonzero magnitude at cache, retrieval and persistence boundaries; cache replacement is atomic. OpenAI embeddings accept only the official HTTPS base URL and refuse redirects. Custom endpoints are deliberately unsupported. Regression tests added. Live Neo4j verification remains outstanding unless the opt-in suite is actually run.

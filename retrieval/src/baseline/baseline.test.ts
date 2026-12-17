@@ -212,7 +212,7 @@ describe('embedding cache', () => {
 });
 
 describe('OpenAI embedder', () => {
-  const config = { apiKey: 'test-key', model: 'text-embedding-3-small', baseUrl: 'https://openai.test/v1' };
+  const config = { apiKey: 'test-key', model: 'text-embedding-3-small', baseUrl: 'https://api.openai.com/v1' };
   const respond = (body: unknown, status = 200) =>
     vi.fn<typeof fetch>(async () => new Response(JSON.stringify(body), { status }));
 
@@ -225,7 +225,7 @@ describe('OpenAI embedder', () => {
     expect(result).toEqual({ vectors: [[1, 0], [0, 1]], tokens: 7 });
     expect(fetchFn).toHaveBeenCalledTimes(1);
     const [url, init] = fetchFn.mock.calls[0];
-    expect(url).toBe('https://openai.test/v1/embeddings');
+    expect(url).toBe('https://api.openai.com/v1/embeddings');
     expect(JSON.parse(init!.body as string)).toMatchObject({ model: 'text-embedding-3-small', input: ['a', 'b'] });
   });
 
@@ -308,5 +308,48 @@ describe('runBaseline', () => {
     await expect(run('graph', keyword)).rejects.toThrow('graph mode');
     await expect(run('vector', keyword)).rejects.toThrow('no vector retriever');
     await expect(run('keyword', { search: async () => [{ messageId: 'MSG-999', score: 1 }] })).rejects.toThrow('MSG-999');
+  });
+});
+
+describe('review regression cases', () => {
+  it.each([
+    [{ messageId: 'MSG-061', score: 1 }, { messageId: 'MSG-060', score: 1 }],
+    [{ messageId: 'MSG-061', score: 1 }, { messageId: 'MSG-061', score: 1 }],
+    [{ messageId: 'MSG-061', score: Infinity }],
+  ].map((hits, i) => ({ hits, topK: i === 0 ? 1 : 2 })))('rejects invalid retriever results', async ({ hits, topK }) => {
+    await expect(runBaseline({ question: 'q', mode: 'keyword', topK }, { documents, retrievers: { keyword: { search: async () => hits } } })).rejects.toThrow();
+  });
+  it.each([[], [0,0,0], [1,2], [1,Infinity,2]].map(vector => ({ vector })))('rejects malformed reused vectors $vector', async ({ vector }) => {
+    const docs = makeDocuments({ A: 'mint' });
+    const embedder = fakeEmbedder();
+    const { index } = await buildEmbeddingIndex(docs, embedder);
+    index.entries.A.vector = vector;
+    await expect(buildEmbeddingIndex(docs, embedder, index)).rejects.toThrow();
+  });
+  it('rejects short provider batches', async () => {
+    const embedder = fakeEmbedder();
+    embedder.embedMany.mockResolvedValue({ vectors: [[1,0,1]], tokens: 10 });
+    await expect(buildEmbeddingIndex(makeDocuments({A:'mint',B:'sage'}), embedder)).rejects.toThrow('batch size mismatch');
+  });
+  it('rejects corrupt on-disk dimensions and preserves the previous cache on invalid write', async () => {
+    const folder = await mkdtemp(join(tmpdir(), 'baseline-review-'));
+    try {
+      const path = join(folder, 'index.json');
+      const { index } = await buildEmbeddingIndex(makeDocuments({A:'mint'}), fakeEmbedder());
+      await writeEmbeddingIndex(index, path);
+      const invalid = { ...index, dimensions: 99 };
+      await expect(writeEmbeddingIndex(invalid, path)).rejects.toThrow();
+      expect(await readEmbeddingIndex(path)).toEqual(index);
+      await writeFile(path, JSON.stringify(invalid));
+      await expect(readEmbeddingIndex(path)).rejects.toThrow('is damaged');
+    } finally { await rm(folder, {recursive:true,force:true}); }
+  });
+  it.each(['http://api.openai.com/v1','https://other.example/v1','https://api.openai.com/v1?x=1'])('rejects untrusted endpoint %s', baseUrl => {
+    expect(() => openAIConfigFromEnv({ OPENAI_BASE_URL: baseUrl })).toThrow('official HTTPS');
+    expect(() => createOpenAIEmbedder({ apiKey:'test',model:'test',baseUrl })).toThrow('official HTTPS');
+  });
+  it('rejects zero and nonfinite vectors', () => {
+    expect(() => cosine([Infinity,1],[1,2])).toThrow('nonfinite');
+    expect(() => cosine([0,0],[1,2])).toThrow('zero');
   });
 });

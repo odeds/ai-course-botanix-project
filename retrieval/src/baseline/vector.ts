@@ -12,13 +12,25 @@ export interface DocumentEmbedder extends Embedder {
 }
 
 /** Cosine of the angle between two vectors: 1 = same direction, 0 = unrelated. Vector length is ignored. */
+export function validateVector(vector: number[], dimensions: number): void {
+  if (!Array.isArray(vector) || !Number.isSafeInteger(dimensions) || dimensions < 1 || vector.length !== dimensions) throw new Error('dimension mismatch');
+  if (vector.some(x => !Number.isFinite(x))) throw new Error('nonfinite vector');
+  if (!vector.some(x => x !== 0)) throw new Error('zero vector');
+}
+
 export function cosine(a: number[], b: number[]): number {
   if (a.length !== b.length || !a.length) throw new Error(`dimension mismatch: ${a.length} and ${b.length}`);
-  const dot = a.reduce((sum, x, i) => sum + x * b[i], 0);
-  const norm = (v: number[]) => Math.sqrt(v.reduce((sum, x) => sum + x * x, 0));
-  const denominator = norm(a) * norm(b);
-  if (!denominator) throw new Error('zero vector');
-  return dot / denominator;
+  validateVector(a, a.length);
+  validateVector(b, a.length);
+  // Scale before computing norms to avoid overflow/underflow.
+  const unit = (v: number[]) => {
+    const scale = v.reduce((max, x) => Math.max(max, Math.abs(x)), 0);
+    const scaled = v.map(x => x / scale);
+    const norm = Math.sqrt(scaled.reduce((sum, x) => sum + x*x, 0));
+    return scaled.map(x => x / norm);
+  };
+  const x = unit(a), y = unit(b);
+  return Math.max(-1, Math.min(1, x.reduce((sum, value, i) => sum + value*y[i], 0)));
 }
 
 /**
@@ -41,6 +53,7 @@ export function createVectorRetriever(
     if (entry?.textHash !== textHash(document.searchText)) {
       throw new Error(`no current embedding for ${document.id}; run npm run index`);
     }
+    validateVector(entry.vector, index.dimensions);
     return { messageId: document.id, vector: entry.vector };
   });
 
@@ -48,6 +61,7 @@ export function createVectorRetriever(
     async search(question, k) {
       if (!question.trim()) return topHits([], k);
       const questionVector = await embedder.embed(question);
+      validateVector(questionVector, index.dimensions);
       return topHits(
         vectors.map(({ messageId, vector }) => ({ messageId, score: cosine(questionVector, vector) })),
         k,

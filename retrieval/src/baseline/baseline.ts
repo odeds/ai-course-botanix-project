@@ -28,6 +28,9 @@ export async function runBaseline(
   if (!retriever) throw new Error(`no ${mode} retriever is configured`);
 
   const hits = await retriever.search(question, topK);
+  if (hits.length > topK) throw new Error('retriever exceeded topK');
+  if (new Set(hits.map(h => h.messageId)).size !== hits.length) throw new Error('retriever returned duplicate messages');
+  if (hits.some(h => !Number.isFinite(h.score))) throw new Error('retriever returned nonfinite score');
   const sources = new Map(documents.map((document) => [document.id, document.source]));
   const context = hits.map(({ messageId }) => {
     const source = sources.get(messageId);

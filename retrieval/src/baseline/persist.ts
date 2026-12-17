@@ -1,5 +1,5 @@
 import type { Driver } from 'neo4j-driver';
-import type { EmbeddingIndex } from './embedding-index.js';
+import { EmbeddingIndexSchema, type EmbeddingIndex } from './embedding-index.js';
 
 export const STORE_EMBEDDINGS = `
 UNWIND $rows AS row
@@ -9,7 +9,7 @@ RETURN count(m) AS n`;
 
 /** Copies the index onto the Message nodes made by `npm run import`. All or nothing: a missing message rolls it back. */
 export async function storeEmbeddings(driver: Driver, database: string, index: EmbeddingIndex): Promise<number> {
-  const rows = Object.entries(index.entries).map(([id, { vector }]) => ({ id, vector }));
+  const rows = Object.entries(EmbeddingIndexSchema.parse(index).entries).map(([id, { vector }]) => ({ id, vector }));
   const session = driver.session({ database });
   try {
     return await session.executeWrite(async (tx) => {

@@ -1,2 +1,8 @@
 # Local Python/Node test environment
 .venv/
+
+# Local code reviews of teammates' code (not committed)
+code-reviews/
+
+# API keys (never commit)
+.env

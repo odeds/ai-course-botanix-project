@@ -126,13 +126,17 @@ export async function fetchPlantOffers(
   return repaired.offers;
 }
 
-/** Converts catalog offers to the price calculator's `Offer` input. Already implemented. */
-export function toPriceOffers(catalogOffers: CatalogOffer[]): Offer[] {
+/**
+ * Converts catalog offers to the price calculator's `Offer` input.
+ * With a plant name, each offer also gets a productName of "<form> <plant name>", e.g. "Dry Centella".
+ */
+export function toPriceOffers(catalogOffers: CatalogOffer[], plantName?: string): Offer[] {
   return catalogOffers.map((offer) => ({
     supplier: offer.supplier,
     stockGrams: offer.stockGrams,
     priceUsd: offer.priceCents / CENTS_PER_USD,
     perGrams: offer.perGrams,
+    ...(plantName ? { productName: `${offer.form} ${plantName}` } : {}),
   }));
 }
 
@@ -144,7 +148,7 @@ function settle(parsed: ReturnType<typeof readOffers>): CatalogOffer[] | undefin
   return undefined;
 }
 
-async function readPage(url: string, reader?: CatalogReader): Promise<string> {
+export async function readPage(url: string, reader?: CatalogReader): Promise<string> {
   if (reader?.fetchPage) return reader.fetchPage(url);
   const response = await fetch(url);
   if (!response.ok) throw new CatalogReadError(`Cannot read catalog page (${response.status}).`);

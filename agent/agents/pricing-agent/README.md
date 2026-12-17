@@ -10,13 +10,19 @@ The price calculator is a **library method, not an agent tool**. The agent's too
 
 | File | What it holds |
 | --- | --- |
-| `interfaces.ts` | All interfaces: `Offer`, `PriceRequest`, `PurchaseLine`, `PriceResult`, `CatalogPlant`, `OfferFilters`, `CatalogOffer` |
+| `interfaces.ts` | All interfaces: `Offer`, `PriceRequest`, `PurchaseLine`, `PurchaseItem`, `PriceResult`, `CatalogPlant`, `OfferFilters`, `CatalogOffer` |
 | `lib/price-calculator.ts` | `calculateCheapestPurchase`, `discountPercent` and `lineCents` |
 | `lib/catalog.ts` | Catalog reading: `searchPlants`, `fetchPlantOffers`, `toPriceOffers`, and `catalogUrl` |
-| `tools/find_cheapest_offers.ts` | The agent's tool: search the plant, read its offers, call the calculator |
+| `lib/to-grams.ts` | `toGrams`: converts g or kg to grams and checks the purchase step (`stepGrams`, default 100 g) |
+| `lib/check-against-site.ts` | `checkAgainstSite`: checks the form and origin against the plant page (uses `check-names.ts`, `read-options.ts`, `match-name.ts`) |
+| `lib/list-plant-names.ts` | `listPlantNames`: all plant names in the catalog |
+| `lib/quote.ts` | `findCheapestOffers`: convert the amount, search the plant, check form and origin, read its offers, call the calculator, and build the `QuoteResponse` for the model |
+| `tools/find_cheapest_offers.ts` | The agent's tool. Its `execute` returns `findCheapestOffers(input)` |
 | `consts.ts` | Constants: default purchase step, discount tier, discount cap, cents per dollar, catalog URL |
 | `test/price-calculator.test.ts` | Calculator tests, including the 2 kg dry centella case and a brute-force comparison |
+| `test/quote.test.ts` | `QuoteResponse` tests: ok ($23.85), not_enough_stock, not_found (with options) and invalid_input |
 | `test/catalog.test.ts` | Catalog helper tests, and a placeholder test that the stubs throw |
+| `test/validate-request.test.ts` | Amount, form, origin and plant checks, and the whole tool on the real supplier pages |
 | `agent.ts` | Agent definition (model selection). The framework picks up tools from `tools/` by file name. |
 
 ## How to use it
@@ -36,6 +42,8 @@ const result = calculateCheapestPurchase({ requestedGrams: 2000, offers });
 if (result.feasible) {
   // result.totalUsd === 23.85
   // result.lines: Juniper & Row 1500 g $14.25 (5% off) + Stone Mill Botanicals 500 g $9.60 (4% off)
+  // result.purchases: [{ supplier: "Juniper & Row", amount: 1500, unit: "grams", productName: "" },
+  //                    { supplier: "Stone Mill Botanicals", amount: 500, unit: "grams", productName: "" }]
 } else {
   // result.availableGrams, result.reason
 }
@@ -61,12 +69,14 @@ All the interfaces below are in `interfaces.ts`.
 | `stockGrams` | whole number | Grams in stock. Any remainder that isn't a whole step is ignored. |
 | `priceUsd` | number | List price in USD for `perGrams` grams, before discount ("$10.00 / 1 kg" is 10). |
 | `perGrams` | whole number | Grams that `priceUsd` buys ("$10.00 / 1 kg" is 1000). |
+| `productName` | string, optional | Product name copied to `purchases`, e.g. "Dry Centella". `toPriceOffers(offers, plantName)` fills it as "<form> <plant name>". |
 
 ### Output: `PriceResult`
 
 Check `feasible` first.
 
 - `feasible: true` gives `totalUsd`, `totalGrams`, `stepGrams` and `lines`. Each line has `supplier`, `grams`, `basePriceUsd`, `perGrams`, `undiscountedUsd`, `discountPercent` and `lineUsd`. Only suppliers you buy from appear.
+- Both results also have `purchases: PurchaseItem[]`, the short form of the purchase: `{ supplier, amount, unit: "grams", productName }` per supplier (empty when `feasible` is false).
 - `feasible: false` means the offers don't have enough stock together. It gives `availableGrams` and a `reason`.
 
 ### Errors
@@ -88,7 +98,7 @@ The method throws a `RangeError` or `Error` with a clear message when the input 
 
    Reading the `data-*` attributes is easier and safer than parsing "$10.00 / kg". Return `[]` when the page says "No matching offers.".
 
-`toPriceOffers` converts `CatalogOffer[]` to the calculator's `Offer[]` (cents to dollars). `tools/find_cheapest_offers.ts` chains search, offers, and the calculator. Several matching plants are returned to the user instead of being priced. A repeated supplier throws `CatalogReadError` and is not priced.
+`toPriceOffers` converts `CatalogOffer[]` to the calculator's `Offer[]` (cents to dollars). `tools/find_cheapest_offers.ts` chains the amount conversion, search, form and origin check, offers, and the calculator. When the amount, plant, form or origin is missing or not in the catalog, it returns `found: false` with a `reason` and, when there are any, the valid `options`. A missing origin searches all origins. Several matching plants are returned to the user instead of being priced. A repeated supplier throws `CatalogReadError` and is not priced.
 
 The catalog server must be running for the tool to work (`agent/supplier-site/server.mjs`, port 4173; the URL is `CATALOG_BASE_URL` in `consts.ts`).
 
@@ -102,6 +112,19 @@ From the catalog's quote page (`supplier-site/pages.mjs`), implemented in `suppl
 - Only full 100 g tiers count, even with a smaller `stepGrams` (150 g gets 0%).
 - Each line is priced as `round(priceCents × grams × (100 − discount) / (perGrams × 100))` cents, exactly as `quote.js` does, and the total is the sum of the rounded lines.
 - A line can't exceed the offer's stock.
+
+## Prompt snippet for the agent that uses the tool
+
+Add this to the instructions of the agent that registers `find_cheapest_offers` (botanix):
+
+```md
+## Plant prices
+For a price or purchase question, call find_cheapest_offers once. Use its numbers as given; never recalculate.
+- ok: one line per purchase: supplier, amount and product, list price, discount %, line price. Then the total and sourceUrl as proof.
+- not_enough_stock: say how many grams are available and ask how to continue.
+- not_found: retry once with a value from options, else ask the user.
+- invalid_input: tell the user the reason.
+```
 
 ## Algorithm
 

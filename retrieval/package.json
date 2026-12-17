@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "import": "tsx src/import/cli.ts",
-    "test": "vitest run",
+    "index": "tsx src/baseline/index-cli.ts",
+    "search": "tsx src/baseline/search-cli.ts",
+    "test": "vitest run --no-file-parallelism",
     "typecheck": "tsc --noEmit",
     "extract": "tsx src/extraction/cli.ts",
     "extract:batch": "tsx src/extraction/batch-cli.ts"
@@ -13,6 +15,7 @@
     "node": ">=22"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
     "neo4j-driver": "^6.3.2",
     "zod": "^4.6.7"
   },

@@ -1,0 +1,33 @@
+import type { EmailThread } from '../import/schema.js';
+import { buildExtractionPrompt } from './prompt.js';
+import type { LLMProvider, TokenUsage } from './provider.js';
+import { ExtractionResultSchema, type ExtractionResult } from './schema.js';
+import { validatePredicate } from './predicates.js';
+
+export interface ExtractionRun {
+  result: ExtractionResult;
+  model: string;
+  promptVersion: string;
+  usage: TokenUsage | null;
+}
+
+export class ExtractionValidationError extends Error {
+  constructor(public readonly stage: 'schema' | 'predicate', public readonly details: string[]) {
+    super('Extraction failed ' + stage + ' validation');
+  }
+}
+
+/** No persistence or evidence verification: successful output is still ungrounded. */
+export async function extract(thread: EmailThread, provider: LLMProvider): Promise<ExtractionRun> {
+  const prompt = buildExtractionPrompt(thread);
+  const generation = await provider.generate(prompt);
+  const parsed = ExtractionResultSchema.safeParse(generation.output);
+  if (!parsed.success) {
+    throw new ExtractionValidationError('schema', parsed.error.issues.map(i => i.path.join('.') + ': ' + i.message));
+  }
+  const result = parsed.data;
+  const errors = result.claims.flatMap((claim, i) =>
+    validatePredicate(claim, result.entities).map(error => 'claims.' + i + ': ' + error));
+  if (errors.length) throw new ExtractionValidationError('predicate', errors);
+  return { result, model: generation.model, promptVersion: prompt.version, usage: generation.usage };
+}

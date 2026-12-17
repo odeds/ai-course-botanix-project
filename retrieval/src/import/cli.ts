@@ -1,3 +1,4 @@
+import '../shared/env.js';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { createDriver, neo4jConfigFromEnv } from '../shared/neo4j.js';

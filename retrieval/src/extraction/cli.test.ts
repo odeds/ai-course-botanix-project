@@ -20,7 +20,7 @@ function setup(raw: unknown = [thread, second], output: unknown = { entities, cl
 }
 
 describe('extraction CLI', () => {
-  it('extracts one selected thread and emits machine-readable unverified results', async () => {
+  it('extracts one selected thread and emits machine-readable literal-checked results', async () => {
     const { deps, generate } = setup();
     expect(await runCli(['--thread', 'T1'], deps)).toBe(0);
     expect(deps.createProvider).toHaveBeenCalledTimes(1);
@@ -28,7 +28,7 @@ describe('extraction CLI', () => {
     expect(JSON.parse(generate.mock.calls[0][0].user)).toEqual(thread);
     expect(JSON.parse(deps.stdout.mock.calls[0][0])).toEqual({
       threadId: 'T1', subject: 'Trial', messageCount: 1, mode: 'extraction',
-      evidenceStatus: 'unverified', result: { entities, claims: [claim] },
+      evidenceStatus: 'literal-checked', rejectedClaims: [], result: { entities, claims: [claim] },
       model: 'mock', promptVersion: '1', usage: { inputTokens: 10, outputTokens: 5, totalTokens: 15 },
     });
     expect(deps.stderr).not.toHaveBeenCalled();
@@ -90,6 +90,14 @@ describe('extraction CLI', () => {
     expect(await runCli(['--thread', 'T1'], deps)).toBe(1);
     expect(deps.stderr).toHaveBeenCalledWith('provider failed');
     expect(deps.stdout).not.toHaveBeenCalled();
+  });
+  it('retains rejected evidence diagnostics and exits nonzero', async () => {
+    const { deps } = setup([thread], { entities, claims: [{ ...claim, evidence: [{ messageId: 'M1', quote: 'Invented.' }] }] });
+    expect(await runCli(['--thread', 'T1'], deps)).toBe(1);
+    const data = JSON.parse(deps.stdout.mock.calls[0][0]);
+    expect(data.result.claims).toEqual([]);
+    expect(data.rejectedClaims[0].issues).toContainEqual(expect.objectContaining({ code: 'quote-mismatch' }));
+    expect(deps.stderr).toHaveBeenCalledWith(expect.stringContaining('rejected 1'));
   });
   it('reports predicate validation details', async () => {
     const { deps } = setup([thread], { entities, claims: [{ ...claim, predicate: 'MADE_UP' }] });

@@ -57,7 +57,11 @@ export async function runCli(args: string[], deps: CliDependencies): Promise<num
     }
     // Only construct a real provider after parsing arguments and selecting a thread.
     const run = await extract(thread, deps.createProvider());
-    deps.stdout(JSON.stringify({ ...metadata, mode: 'extraction', evidenceStatus: 'unverified', ...run }, null, 2));
+    deps.stdout(JSON.stringify({ ...metadata, mode: 'extraction', ...run }, null, 2));
+    if (run.rejectedClaims.length) {
+      deps.stderr('Evidence validation rejected ' + run.rejectedClaims.length + ' claim(s); inspect rejectedClaims in JSON');
+      return 1;
+    }
     return 0;
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Extraction failed';

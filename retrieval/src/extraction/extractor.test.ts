@@ -37,8 +37,11 @@ describe('extraction orchestration', () => {
   it('accepts empty output', async () => {
     expect((await extract(thread, provider({ entities: [], claims: [] }))).result).toEqual({ entities: [], claims: [] });
   });
-  it('does not yet verify quotes against source', async () => {
+  it('quarantines claims with invalid source evidence', async () => {
     const run = await extract(thread, provider({ entities, claims: [{ ...claim, evidence: [{ messageId: 'missing', quote: 'invented' }] }] }));
-    expect(run.result.claims[0].evidence[0].messageId).toBe('missing');
+    expect(run.result.claims).toEqual([]);
+    expect(run.rejectedClaims[0].claim.evidence[0].messageId).toBe('missing');
+    expect(run.rejectedClaims[0].issues).toContainEqual(expect.objectContaining({ code: 'unknown-message' }));
+    expect(run.evidenceStatus).toBe('literal-checked');
   });
 });

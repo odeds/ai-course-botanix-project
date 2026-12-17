@@ -6,7 +6,8 @@
     "import": "tsx src/import/cli.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "extract": "tsx src/extraction/cli.ts"
+    "extract": "tsx src/extraction/cli.ts",
+    "extract:batch": "tsx src/extraction/batch-cli.ts"
   },
   "engines": {
     "node": ">=22"

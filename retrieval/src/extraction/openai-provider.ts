@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { createHash } from 'node:crypto';
 import { PREDICATES } from './predicates.js';
 import { EntityKindSchema, ModalitySchema } from './schema.js';
 import type { ExtractionPrompt } from './prompt.js';
@@ -22,6 +23,11 @@ const WireSchema = z.strictObject({
   })),
 });
 const { $schema: _dialect, ...wireJsonSchema } = z.toJSONSchema(WireSchema);
+
+const TRANSPORT_INSTRUCTION = '\n\nFor this API transport only, use null for unknown or inapplicable optional fields instead of omitting them. All schema properties must be present.';
+export function openAIFingerprint(config: OpenAIConfig): string {
+  return createHash('sha256').update(JSON.stringify(['responses-v1',config.model,config.maxOutputTokens,TRANSPORT_INSTRUCTION,wireJsonSchema])).digest('hex');
+}
 
 const EnvelopeSchema = z.object({
   status: z.string(), model: z.string().min(1),
@@ -76,7 +82,7 @@ export class OpenAIProvider implements LLMProvider {
           model: this.config.model, store: false,
           max_output_tokens: this.config.maxOutputTokens,
           input: [
-            { role: 'system', content: prompt.system + '\n\nFor this API transport only, use null for unknown or inapplicable optional fields instead of omitting them. All schema properties must be present.' },
+            { role: 'system', content: prompt.system + TRANSPORT_INSTRUCTION },
             { role: 'user', content: prompt.user },
           ],
           text: { format: { type: 'json_schema', name: 'extraction', strict: true, schema: wireJsonSchema } },

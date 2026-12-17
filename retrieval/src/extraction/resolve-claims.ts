@@ -1,0 +1,121 @@
+import { createHash } from 'node:crypto';
+import type { EmailThread } from '../import/schema.js';
+import { ExtractionResultSchema, type ExtractedClaim } from './schema.js';
+import { validatePredicate } from './predicates.js';
+import { checkEvidence, type EvidenceIssue } from './evidence.js';
+import { createContextResolver, IdentityReviewsSchema, type IdentityResolution } from './context-resolver.js';
+import type { IdentityRegistry, CanonicalEntity } from './identity-registry.js';
+
+export type CanonicalClaim = ExtractedClaim & { id: string };
+export type RejectedResolution = {
+  claimIndex: number;
+  claim: ExtractedClaim;
+  reason: 'invalid-evidence' | 'unresolved-roles' | 'canonical-predicate';
+  unresolvedLocalIds: string[];
+  evidenceIssues?: EvidenceIssue[];
+  details?: string[];
+};
+
+export interface ResolutionRun {
+  registryVersion: string;
+  reviewsVersion: string;
+  entities: CanonicalEntity[];
+  claims: CanonicalClaim[];
+  mentions: IdentityResolution[];
+  rejectedClaims: RejectedResolution[];
+}
+
+const uniqueSorted = (values: string[]) => [...new Set(values)].sort();
+const compareText = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
+
+/** Versioned, ordered key; evidence wording is not identity, source IDs are. */
+export function stableClaimId(claim: ExtractedClaim): string {
+  const key = [
+    'claim-v1', claim.predicate, claim.subjectId, claim.objectId ?? null,
+    uniqueSorted(claim.contextIds), claim.value ?? null, claim.quantity ?? null,
+    claim.unit ?? null, claim.period ?? null, claim.eventDate ?? null,
+    new Date(claim.assertedAt).toISOString(), claim.modality,
+    uniqueSorted(claim.evidence.map(e => e.messageId)),
+  ];
+  return 'claim-' + createHash('sha256').update(JSON.stringify(key)).digest('hex');
+}
+
+function mergeEvidence(a: ExtractedClaim['evidence'], b: ExtractedClaim['evidence']) {
+  const pairs = new Map<string, ExtractedClaim['evidence'][number]>();
+  for (const item of [...a, ...b]) pairs.set(JSON.stringify([item.messageId, item.quote]), item);
+  return [...pairs.values()].sort((x, y) => compareText(x.messageId, y.messageId) || compareText(x.quote, y.quote));
+}
+
+/** Produce a persistence-ready candidate set; literal evidence is not entailment. */
+export function resolveClaims(thread: EmailThread, raw: unknown, registry: IdentityRegistry, rawReviews: unknown): ResolutionRun {
+  const input = ExtractionResultSchema.parse(raw);
+  const reviews = IdentityReviewsSchema.parse(rawReviews);
+  const errors = input.claims.flatMap((claim, i) =>
+    validatePredicate(claim, input.entities).map(error => 'claims.' + i + ': ' + error));
+  if (errors.length) throw new Error('Invalid extraction predicates: ' + errors.join('; '));
+
+  const checked = checkEvidence(thread, input);
+  const resolve = createContextResolver(registry, reviews);
+  const mentions = resolve(thread, checked.result);
+  const byLocalId = new Map(mentions.map(m => [m.mention.localId, m]));
+  const byClaimId = new Map<string, CanonicalClaim>();
+  const rejectedClaims: RejectedResolution[] = [];
+  const referenced = new Set<string>();
+
+  // Resolve against each claim's own evidence as well as the aggregate result.
+  // This prevents a review or booking token on one claim from authorizing another.
+  input.claims.forEach((claim, claimIndex) => {
+    const evidenceIssues = checked.issues.filter(issue => issue.claimIndex === claimIndex);
+    if (evidenceIssues.length) {
+      rejectedClaims.push({ claimIndex, claim, reason: 'invalid-evidence', unresolvedLocalIds: [], evidenceIssues });
+      return;
+    }
+    const single = checkEvidence(thread, { entities: input.entities, claims: [claim] }).result;
+    const scoped = new Map(resolve(thread, single).map(m => [m.mention.localId, m]));
+    const roles = uniqueSorted([claim.subjectId, ...claim.contextIds, ...(claim.objectId === undefined ? [] : [claim.objectId])]);
+    const resolved = new Map<string, string>();
+    for (const localId of roles) {
+      const total = byLocalId.get(localId);
+      const current = scoped.get(localId);
+      if (total?.status === 'matched' && current?.status === 'matched' && total.canonicalId === current.canonicalId) {
+        resolved.set(localId, total.canonicalId);
+      }
+    }
+    const unresolvedLocalIds = roles.filter(id => !resolved.has(id));
+    if (unresolvedLocalIds.length) {
+      rejectedClaims.push({ claimIndex, claim, reason: 'unresolved-roles', unresolvedLocalIds });
+      return;
+    }
+    const canonical: ExtractedClaim = {
+      ...single.claims[0],
+      subjectId: resolved.get(claim.subjectId)!,
+      ...(claim.objectId === undefined ? {} : { objectId: resolved.get(claim.objectId)! }),
+      contextIds: uniqueSorted(claim.contextIds.map(id => resolved.get(id)!)),
+      assertedAt: new Date(claim.assertedAt).toISOString(),
+    };
+    const canonicalEntities = uniqueSorted([...resolved.values()]).map(id => registry.get(id)!);
+    const predicateErrors = validatePredicate(canonical, canonicalEntities.map(entity => ({
+      localId: entity.id, name: entity.name, kind: entity.kind,
+      ...(entity.kind === 'product' ? { form: entity.form } : {}),
+    })));
+    if (predicateErrors.length) {
+      rejectedClaims.push({ claimIndex, claim, reason: 'canonical-predicate', unresolvedLocalIds: [], details: predicateErrors });
+      return;
+    }
+    const id = stableClaimId(canonical);
+    const prior = byClaimId.get(id);
+    byClaimId.set(id, { ...canonical, id, evidence: mergeEvidence(prior?.evidence ?? [], canonical.evidence) });
+    for (const entity of canonicalEntities) referenced.add(entity.id);
+  });
+  // Include reviewed plant targets for any referenced products; no orphan raw entities.
+  for (const id of [...referenced]) {
+    const entity = registry.get(id)!;
+    if (entity.kind === 'product' && entity.plantId !== undefined) referenced.add(entity.plantId);
+  }
+  return {
+    registryVersion: registry.version, reviewsVersion: reviews.version,
+    entities: [...referenced].sort().map(id => registry.get(id)!),
+    claims: [...byClaimId.values()].sort((a, b) => compareText(a.id, b.id)),
+    mentions, rejectedClaims,
+  };
+}

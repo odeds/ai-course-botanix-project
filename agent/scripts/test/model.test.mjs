@@ -12,6 +12,31 @@ const azureEnvironment = {
   AZURE_OPENAI_CONTEXT_WINDOW: "128000",
 };
 
+test("each provider builds its own client", () => {
+  assert.throws(
+    () => readModelConfig({ PROJECT_PROVIDER: "openai" }),
+    /Set OPENAI_API_KEY/,
+  );
+  const openAI = createModelSelection(
+    readModelConfig({
+      PROJECT_PROVIDER: "openai",
+      OPENAI_API_KEY: "test-only-secret",
+      OPENAI_MODEL: "gpt-6-luna-fast",
+    }),
+  );
+  assert.equal(openAI.model.provider, "openai.responses");
+  assert.equal(openAI.model.modelId, "gpt-6-luna-fast");
+
+  const gemini = createModelSelection(
+    readModelConfig({
+      PROJECT_PROVIDER: "gemini",
+      GEMINI_API_KEY: "test-only-secret",
+    }),
+  );
+  assert.equal(gemini.model.provider, "openai.chat");
+  assert.equal(gemini.model.modelId, "gemini-3.5-flash-lite");
+});
+
 test("ChatGPT stays the default even when Azure credentials are present", () => {
   const { PROJECT_PROVIDER, ...environment } = azureEnvironment;
   const config = readModelConfig(environment);
@@ -43,7 +68,7 @@ test("Azure reports all missing settings without exposing credentials", () => {
   );
   assert.throws(
     () => readModelConfig({ PROJECT_PROVIDER: "unknown" }),
-    /chatgpt or azure/,
+    /chatgpt, openai, gemini, or azure/,
   );
   assert.throws(
     () => readModelConfig({ ...azureEnvironment, AZURE_OPENAI_API: "unknown" }),

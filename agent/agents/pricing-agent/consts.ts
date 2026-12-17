@@ -13,6 +13,9 @@ export const DISCOUNT_PERCENT_PER_TIER = 1;
 /** Highest discount percent a single supplier line can get. */
 export const MAX_DISCOUNT_PERCENT = 5;
 
+/** Unit of `PurchaseItem.amount` in the calculator's result. */
+export const PURCHASE_UNIT = "grams";
+
 /** Cents in one US dollar, used to round each line to whole cents. */
 export const CENTS_PER_USD = 100;
 

@@ -3,17 +3,12 @@ import test, { type TestContext } from "node:test";
 import { CatalogReadError } from "../lib/catalog.ts";
 import { checkNames } from "../lib/check-names.ts";
 import { readOptions } from "../lib/read-options.ts";
+import type { QuoteResponse } from "../interfaces.ts";
 import { toGrams } from "../lib/to-grams.ts";
 import findCheapestOffers from "../tools/find_cheapest_offers.ts";
 
 type ToolInput = { plant: string; amount: number; unit: string; form?: string; origin?: string };
-type ToolOutput = {
-  found: boolean;
-  reason?: string;
-  options?: unknown[];
-  offers?: unknown[];
-  result?: { feasible: boolean; totalUsd?: number; availableGrams?: number };
-};
+type ToolOutput = QuoteResponse;
 
 const SITE = "http://127.0.0.1:4173";
 const renderSite = await loadSite();
@@ -52,6 +47,12 @@ test("toGrams offers the nearest steps and never rounds for the user", () => {
     assert.equal(result.grams, undefined, `${amount} ${unit}`);
     assert.deepEqual(result.options, options, `${amount} ${unit}`);
   }
+});
+
+test("toGrams uses the request's step, so 50 g passes with a 50 g step", () => {
+  assert.deepEqual(toGrams(50, "g", 50), { ok: true, grams: 50 });
+  assert.deepEqual(toGrams(0.05, "kg", 50), { ok: true, grams: 50 });
+  assert.deepEqual(toGrams(75, "g", 50).options, [50, 100]);
 });
 
 test("toGrams rejects zero and negative amounts", () => {
@@ -101,59 +102,60 @@ test("checkNames rejects a form or origin this plant does not have", () => {
 test("the tool prices a valid request and filters by the checked names", async (t) => {
   const urls = useSitePages(t);
   const output = await runTool({ plant: "centella", amount: 2, unit: "kg", form: "dry", origin: "france" });
-  assert.equal(output.found, true);
-  assert.equal(output.result?.totalUsd, 23.85);
+  assert.equal(output.status, "ok");
+  assert.equal(output.status === "ok" && output.totalUsd, 23.85);
   assert.equal(urls.at(-1), `${SITE}/botanicals/centella?form=Dry&origin=France`);
 });
 
 test("the tool searches all origins when none was given", async (t) => {
   const urls = useSitePages(t);
   const output = await runTool({ plant: "centella", amount: 2, unit: "kg", form: "Dry" });
-  assert.equal(output.result?.totalUsd, 23.85);
+  assert.equal(output.status === "ok" && output.totalUsd, 23.85);
   assert.equal(urls.at(-1), `${SITE}/botanicals/centella?form=Dry`);
 });
 
 test("the tool never returns a price when a check fails", async (t) => {
   useSitePages(t);
   const valid = { plant: "centella", amount: 1, unit: "kg", form: "Dry", origin: "France" };
-  const cases: [string, Partial<ToolInput>, unknown[] | undefined][] = [
-    ["unknown unit", { unit: "other" }, undefined],
-    ["amount between steps", { amount: 1.25 }, [1200, 1300]],
-    ["missing form", { form: undefined }, ["Dry", "Raw"]],
-    ["unknown form", { form: "Wet" }, ["Dry", "Raw"]],
-    ["unknown origin", { origin: "Spain" }, ["France", "India", "Sri Lanka"]],
+  const cases: [string, Partial<ToolInput>, string, unknown[] | undefined][] = [
+    ["unknown unit", { unit: "other" }, "invalid_input", undefined],
+    ["amount between steps", { amount: 1.25 }, "invalid_input", [1200, 1300]],
+    ["missing form", { form: undefined }, "not_found", ["Dry", "Raw"]],
+    ["unknown form", { form: "Wet" }, "not_found", ["Dry", "Raw"]],
+    ["unknown origin", { origin: "Spain" }, "not_found", ["France", "India", "Sri Lanka"]],
   ];
-  for (const [name, change, options] of cases) {
+  for (const [name, change, status, options] of cases) {
     const output = await runTool({ ...valid, ...change });
-    assert.equal(output.found, false, name);
+    assert.equal(output.status, status, name);
+    if (output.status !== "invalid_input" && output.status !== "not_found") continue;
     assert.ok(output.reason, name);
     assert.deepEqual(output.options, options, name);
-    assert.equal(output.result, undefined, name);
-    assert.equal(output.offers, undefined, name);
+    assert.equal("purchases" in output, false, name);
   }
 });
 
 test("the tool returns all plant names when the plant is not found", async (t) => {
   useSitePages(t);
   const output = await runTool({ plant: "lavender", amount: 1, unit: "kg", form: "Dry" });
-  assert.equal(output.found, false);
-  assert.equal(output.options?.length, 7);
-  assert.ok(output.options?.includes("Holy basil"));
+  assert.equal(output.status, "not_found");
+  const options = output.status === "not_found" ? output.options : undefined;
+  assert.equal(options?.length, 7);
+  assert.ok(options?.includes("Holy basil"));
 });
 
 test("the tool reports the stock when there is not enough", async (t) => {
   useSitePages(t);
   const output = await runTool({ plant: "centella", amount: 4, unit: "kg", form: "Dry", origin: "France" });
-  assert.equal(output.result?.feasible, false);
-  assert.equal(output.result?.availableGrams, 3500);
-  assert.equal(output.result?.totalUsd, undefined);
+  assert.equal(output.status, "not_enough_stock");
+  assert.equal(output.status === "not_enough_stock" && output.availableGrams, 3500);
+  assert.equal("totalUsd" in output, false);
 });
 
 test("the tool returns a reason when the site is down", async (t) => {
   t.mock.method(globalThis, "fetch", async () => new Response("down", { status: 500 }));
   const output = await runTool({ plant: "centella", amount: 1, unit: "kg", form: "Dry" });
-  assert.equal(output.found, false);
-  assert.match(output.reason ?? "", /500/);
+  assert.equal(output.status, "not_found");
+  assert.match(output.status === "not_found" ? output.reason : "", /500/);
 });
 
 async function runTool(input: ToolInput): Promise<ToolOutput> {

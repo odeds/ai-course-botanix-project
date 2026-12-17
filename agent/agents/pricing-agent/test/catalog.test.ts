@@ -57,6 +57,11 @@ test("crawled centella offers connect to the calculator", async () => {
   const result = calculateCheapestPurchase({ requestedGrams: 2000, offers });
   assert.ok(result.feasible);
   assert.equal(result.totalUsd, 23.85);
+  const named = calculateCheapestPurchase({ requestedGrams: 2000, offers: toPriceOffers(catalogOffers, "Centella") });
+  assert.deepEqual(named.purchases, [
+    { supplier: "Juniper & Row", amount: 1500, unit: "grams", productName: "Dry Centella" },
+    { supplier: "Stone Mill Botanicals", amount: 500, unit: "grams", productName: "Dry Centella" },
+  ]);
   const unfiltered = await fetchPlantOffers("centella", {}, reader);
   assert.ok(unfiltered.length > catalogOffers.length);
   assert.equal(reader.modelCalls, 0);

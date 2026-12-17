@@ -5,8 +5,9 @@ import {
   DISCOUNT_TIER_GRAMS,
   FULL_PERCENT,
   MAX_DISCOUNT_PERCENT,
+  PURCHASE_UNIT,
 } from "../consts.ts";
-import type { Offer, PriceRequest, PriceResult, PurchaseLine } from "../interfaces.ts";
+import type { Offer, PriceRequest, PriceResult, PurchaseItem, PurchaseLine } from "../interfaces.ts";
 
 /*
  * Price calculator for the Field & Petal catalog.
@@ -90,9 +91,10 @@ function validateRequest(request: PriceRequest): Required<PriceRequest> {
  * });
  * // result.feasible === true, result.totalUsd === 23.85
  * // result.lines: Juniper & Row 1500 g $14.25 (5% off), Stone Mill Botanicals 500 g $9.60 (4% off)
+ * // result.purchases: [{ supplier: "Juniper & Row", amount: 1500, unit: "grams", productName: "" }, ...]
  *
- * @returns `{ feasible: true, totalUsd, lines }` with only the suppliers to buy from, or
- *   `{ feasible: false, availableGrams, reason }` when the offers don't have enough stock together.
+ * @returns `{ feasible: true, totalUsd, lines, purchases }` with only the suppliers to buy from, or
+ *   `{ feasible: false, availableGrams, reason, purchases: [] }` when the offers don't have enough stock together.
  * @throws RangeError or Error when the request is invalid: a quantity that isn't a whole number,
  *   `requestedGrams` not a multiple of `stepGrams`, no offers, a negative price or a repeated supplier.
  *
@@ -114,6 +116,7 @@ export function calculateCheapestPurchase(request: PriceRequest): PriceResult {
       stepGrams,
       availableGrams: availableUnits * stepGrams,
       reason: `Only ${availableUnits * stepGrams} g available across ${offers.length} offers.`,
+      purchases: [],
     };
   }
 
@@ -148,6 +151,7 @@ export function calculateCheapestPurchase(request: PriceRequest): PriceResult {
   });
 
   const lines: PurchaseLine[] = [];
+  const purchases: PurchaseItem[] = [];
   for (let i = offers.length - 1, u = targetUnits; i >= 0; i--) {
     const units = choice[i][u];
     u -= units;
@@ -163,6 +167,7 @@ export function calculateCheapestPurchase(request: PriceRequest): PriceResult {
       discountPercent: discountPercent(grams),
       lineUsd: lineCents(offer, grams) / CENTS_PER_USD,
     });
+    purchases.unshift({ supplier: offer.supplier, amount: grams, unit: PURCHASE_UNIT, productName: offer.productName ?? "" });
   }
 
   return {
@@ -172,5 +177,6 @@ export function calculateCheapestPurchase(request: PriceRequest): PriceResult {
     totalGrams: requestedGrams,
     totalUsd: best[targetUnits]!.cents / CENTS_PER_USD,
     lines,
+    purchases,
   };
 }

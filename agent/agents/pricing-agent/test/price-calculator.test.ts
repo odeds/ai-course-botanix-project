@@ -25,6 +25,18 @@ test("2 kg dry centella from France costs $23.85", () => {
   );
 });
 
+test("purchases list supplier, amount, unit and product name", () => {
+  const named = centellaFrance.map((offer) => ({ ...offer, productName: "Dry Centella" }));
+  const result = calculateCheapestPurchase({ requestedGrams: 2000, offers: named });
+  assert.deepEqual(result.purchases, [
+    { supplier: "Juniper & Row", amount: 1500, unit: "grams", productName: "Dry Centella" },
+    { supplier: "Stone Mill Botanicals", amount: 500, unit: "grams", productName: "Dry Centella" },
+  ]);
+  const unnamed = calculateCheapestPurchase({ requestedGrams: 2000, offers: centellaFrance });
+  assert.equal(unnamed.purchases[0].productName, "");
+  assert.deepEqual(calculateCheapestPurchase({ requestedGrams: 4000, offers: centellaFrance }).purchases, []);
+});
+
 test("line prices follow quote.js discounts", () => {
   const offer = centellaFrance[0];
   assert.equal(lineCents(offer, 100), 400);

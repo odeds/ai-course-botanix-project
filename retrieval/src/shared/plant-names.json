@@ -1,0 +1,83 @@
+{
+  "version": "2",
+  "entities": [
+    {
+      "id": "booking-001",
+      "name": "PU-317",
+      "kind": "booking",
+      "aliases": []
+    },
+    {
+      "id": "plant-001",
+      "name": "lemon balm",
+      "kind": "plant",
+      "commonName": "lemon balm",
+      "scientificName": null,
+      "aliases": []
+    },
+    {
+      "id": "product-001",
+      "name": "lemon balm seeds",
+      "kind": "product",
+      "form": "seed",
+      "aliases": [
+        "lemon balm"
+      ]
+    },
+    {
+      "id": "product-002",
+      "name": "fresh lemon balm",
+      "kind": "product",
+      "form": "fresh",
+      "aliases": [
+        "lemon balm"
+      ]
+    },
+    {
+      "id": "organization-selssen",
+      "name": "Selssen",
+      "kind": "organization",
+      "aliases": []
+    },
+    {
+      "id": "organization-shannel",
+      "name": "Shannel",
+      "kind": "organization",
+      "aliases": []
+    },
+    {
+      "id": "person-steph",
+      "name": "Steph",
+      "kind": "person",
+      "aliases": []
+    },
+    {
+      "id": "person-michael",
+      "name": "Michael",
+      "kind": "person",
+      "aliases": []
+    },
+    {
+      "id": "person-diego",
+      "name": "Diego",
+      "kind": "person",
+      "aliases": []
+    },
+    {
+      "id": "project-centella-shannel",
+      "name": "Centella project",
+      "kind": "project",
+      "aliases": [
+        "Centella project for Shannel"
+      ]
+    },
+    {
+      "id": "plant-centella",
+      "name": "Centella",
+      "commonName": "Centella",
+      "kind": "plant",
+      "scientificName": null,
+      "aliases": []
+    }
+  ]
+}

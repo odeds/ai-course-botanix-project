@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { EmailThread } from '../import/schema.js';
 import { ExtractionResultSchema, EvidenceSchema, EntityKindSchema, type ExtractedEntity } from './schema.js';
+import { sourceActor } from './source-actor.js';
 import { checkEvidence } from './evidence.js';
 import { normalizeName } from './exact-matcher.js';
 import type { IdentityRegistry, CanonicalEntity } from './identity-registry.js';
@@ -22,7 +23,7 @@ type Reason = 'no-match' | 'kind-mismatch' | 'form-mismatch' | 'unknown-form' |
   'ambiguous' | 'context-required' | 'no-evidence' | 'review-conflict' | 'review-not-applicable';
 type Base = { threadId: string; mention: ExtractedEntity; evidence: Evidence[]; candidateIds: string[] };
 export type IdentityResolution = Base & (
-  | { status: 'matched'; canonicalId: string; method: 'reviewed-context' | 'booking-code' }
+  | { status: 'matched'; canonicalId: string; method: 'reviewed-context' | 'booking-code' | 'source-message' }
   | { status: 'unresolved'; reason: Reason }
 );
 
@@ -70,6 +71,12 @@ export function createContextResolver(registry: IdentityRegistry, rawReviews: un
       const base: Base = { threadId: thread.thread_id, mention, evidence, candidateIds: ids(candidates) };
       const unresolved = (reason: Reason, pool = candidates): IdentityResolution =>
         ({ ...base, candidateIds: ids(pool), status: 'unresolved', reason });
+      if (mention.kind === 'source_actor') {
+        const messageId = mention.sourceMessageId!;
+        if (!messages.has(messageId) || !evidence.some(e => e.messageId === messageId)) return unresolved('no-evidence', []);
+        const actor = sourceActor(thread.thread_id, messageId);
+        return { ...base, candidateIds: [actor.id], status: 'matched', canonicalId: actor.id, method: 'source-message' };
+      }
       if (!named.length) return unresolved('no-match', []);
       if (!sameKind.length) return unresolved('kind-mismatch', named);
       if (mention.kind === 'product' && (!mention.form || mention.form === 'unknown')) return unresolved('unknown-form', sameKind);

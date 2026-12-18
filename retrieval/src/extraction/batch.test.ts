@@ -13,7 +13,7 @@ describe('batch and cache',()=>{
  it('isolates failed threads and continues',async()=>{
    const generate=vi.fn<LLMProvider['generate']>().mockRejectedValueOnce(new Error('failed')).mockResolvedValueOnce(generation);
    const result=await runBatch([thread,{...thread,thread_id:'T2'}],{generate},new IdentityRegistry({version:'1',entities:[]}),{version:'1',registryVersion:'1',decisions:[]});
-   expect(result.summary).toEqual({threads:2,failures:1,rejected:0,claims:0});
+   expect(result.summary).toEqual({threads:2,failures:1,rejected:0,claims:0,extractedClaims:0,emptyThreads:1});
    expect(result.entries).toHaveLength(1);
  });
  it('invalidates by prompt, model and mapping versions',()=>{

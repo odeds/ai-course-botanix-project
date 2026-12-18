@@ -17,6 +17,7 @@ export async function writeKnowledge(tx: ManagedTransaction, thread: EmailThread
     const props: Record<string, unknown> = { name:e.name, kind:e.kind, aliases:e.aliases };
     if (e.kind === 'plant') Object.assign(props, { commonName:e.commonName, scientificName:e.scientificName, scientificNameSourceUrl:e.scientificNameSource?.url ?? null, scientificNameSourceRecordId:e.scientificNameSource?.recordId ?? null, scientificNameReviewedBy:e.scientificNameSource?.reviewedBy ?? null, scientificNameReviewedAt:e.scientificNameSource?.reviewedAt ?? null });
     if (e.kind === 'product') props.form = e.form;
+    if (e.kind === 'source_actor') props.sourceMessageId = e.sourceMessageId;
     const result = await tx.run('MERGE (e:Entity {id:$id}) ON CREATE SET e.kind=$kind WITH e WHERE e.kind=$kind SET e += $props RETURN e.id AS id', { id:e.id, kind:e.kind, props });
     if (result.records.length !== 1) throw new Error('Canonical entity kind conflict: '+e.id);
   }

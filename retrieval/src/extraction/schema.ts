@@ -4,7 +4,7 @@ import { z } from 'zod';
 const NonBlank = z.string().min(1).refine(s => s.trim().length > 0, 'Must not be blank');
 
 export const EntityKindSchema = z.enum([
-  'person', 'organization', 'plant', 'product', 'project', 'booking',
+  'person', 'organization', 'plant', 'product', 'project', 'booking', 'source_actor',
 ]);
 
 export const ModalitySchema = z.enum([
@@ -20,12 +20,17 @@ export const ExtractedEntitySchema = z.strictObject({
   localId: NonBlank,
   name: NonBlank,
   kind: EntityKindSchema,
+  sourceMessageId: NonBlank.optional(),
   // A raw mention of product form, not a reviewed botanical identity.
   form: z.enum(['seed', 'fresh', 'dried', 'other', 'unknown']).optional(),
 }).refine(e => e.form === undefined || e.kind === 'product', {
   message: 'Only products have a form', path: ['form'],
+}).refine(e => (e.kind === 'source_actor') === (e.sourceMessageId !== undefined), {
+  message: 'Only source actors require sourceMessageId', path: ['sourceMessageId'],
 });
 
+// A source actor identifies a message author without guessing their name or employer.
+// Require the provenance field exclusively for this kind.
 // Preserve date-only precision; offset timestamps represent instants and use UTC.
 export const EventDateSchema = z.union([z.iso.date(), z.iso.datetime({ offset: true })])
   .transform(value => value.includes('T') ? new Date(value).toISOString() : value);

@@ -4,7 +4,8 @@ import { EventDateSchema, ExtractionResultSchema, type ExtractedClaim } from './
 import { validatePredicate } from './predicates.js';
 import { checkEvidence, type EvidenceIssue } from './evidence.js';
 import { createContextResolver, IdentityReviewsSchema, type IdentityResolution } from './context-resolver.js';
-import type { IdentityRegistry, CanonicalEntity } from './identity-registry.js';
+import { sourceActor } from './source-actor.js';
+import { IdentityRegistry, type CanonicalEntity } from './identity-registry.js';
 
 export type CanonicalClaim = ExtractedClaim & { id: string };
 export type RejectedResolution = {
@@ -50,12 +51,21 @@ function mergeEvidence(a: ExtractedClaim['evidence'], b: ExtractedClaim['evidenc
 export function resolveClaims(thread: EmailThread, raw: unknown, registry: IdentityRegistry, rawReviews: unknown): ResolutionRun {
   const input = ExtractionResultSchema.parse(raw);
   const reviews = IdentityReviewsSchema.parse(rawReviews);
+  // Source-scoped actors never enter the reviewed identity mapping or merge by name.
+  const generated = new Map<string, CanonicalEntity>();
+  for (const entity of input.entities) {
+    if (entity.kind !== 'source_actor' || !thread.messages.some(m => m.message_id === entity.sourceMessageId)) continue;
+    const actor = sourceActor(thread.thread_id, entity.sourceMessageId!);
+    if (registry.get(actor.id)) throw new Error('Reserved source actor ID in registry');
+    generated.set(actor.id, actor);
+  }
+  const effectiveRegistry = new IdentityRegistry({ version: registry.version, entities: [...registry.all(), ...generated.values()] });
   const errors = input.claims.flatMap((claim, i) =>
     validatePredicate(claim, input.entities).map(error => 'claims.' + i + ': ' + error));
   if (errors.length) throw new Error('Invalid extraction predicates: ' + errors.join('; '));
 
   const checked = checkEvidence(thread, input);
-  const resolve = createContextResolver(registry, reviews);
+  const resolve = createContextResolver(effectiveRegistry, reviews);
   const mentions = resolve(thread, checked.result);
   const byLocalId = new Map(mentions.map(m => [m.mention.localId, m]));
   const byClaimId = new Map<string, CanonicalClaim>();
@@ -93,7 +103,7 @@ export function resolveClaims(thread: EmailThread, raw: unknown, registry: Ident
       contextIds: uniqueSorted(claim.contextIds.map(id => resolved.get(id)!)),
       assertedAt: new Date(claim.assertedAt).toISOString(),
     };
-    const canonicalEntities = uniqueSorted([...resolved.values()]).map(id => registry.get(id)!);
+    const canonicalEntities = uniqueSorted([...resolved.values()]).map(id => effectiveRegistry.get(id)!);
     const predicateErrors = validatePredicate(canonical, canonicalEntities.map(entity => ({
       localId: entity.id, name: entity.name, kind: entity.kind,
       ...(entity.kind === 'product' ? { form: entity.form } : {}),
@@ -109,12 +119,12 @@ export function resolveClaims(thread: EmailThread, raw: unknown, registry: Ident
   });
   // Include reviewed plant targets for any referenced products; no orphan raw entities.
   for (const id of [...referenced]) {
-    const entity = registry.get(id)!;
+    const entity = effectiveRegistry.get(id)!;
     if (entity.kind === 'product' && entity.plantId !== undefined) referenced.add(entity.plantId);
   }
   return {
     registryVersion: registry.version, reviewsVersion: reviews.version,
-    entities: [...referenced].sort().map(id => registry.get(id)!),
+    entities: [...referenced].sort().map(id => effectiveRegistry.get(id)!),
     claims: [...byClaimId.values()].sort((a, b) => compareText(a.id, b.id)),
     mentions, rejectedClaims,
   };

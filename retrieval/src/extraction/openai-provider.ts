@@ -11,6 +11,7 @@ const WireSchema = z.strictObject({
   entities: z.array(z.strictObject({
     localId: z.string(), name: z.string(), kind: EntityKindSchema,
     form: z.enum(['seed', 'fresh', 'dried', 'other', 'unknown']).nullable(),
+    sourceMessageId: z.string().nullable(),
   })),
   claims: z.array(z.strictObject({
     predicate: z.enum(Object.keys(PREDICATES) as [string, ...string[]]),

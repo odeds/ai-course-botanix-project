@@ -26,6 +26,10 @@ export const ExtractedEntitySchema = z.strictObject({
   message: 'Only products have a form', path: ['form'],
 });
 
+// Preserve date-only precision; offset timestamps represent instants and use UTC.
+export const EventDateSchema = z.union([z.iso.date(), z.iso.datetime({ offset: true })])
+  .transform(value => value.includes('T') ? new Date(value).toISOString() : value);
+
 export const ExtractedClaimSchema = z.strictObject({
   predicate: NonBlank,
   subjectId: NonBlank,
@@ -35,7 +39,7 @@ export const ExtractedClaimSchema = z.strictObject({
   quantity: z.number().optional(),
   unit: NonBlank.optional(),
   period: NonBlank.optional(),
-  eventDate: NonBlank.optional(),
+  eventDate: EventDateSchema.optional(),
   assertedAt: z.iso.datetime({ offset: true }),
   modality: ModalitySchema,
   evidence: z.array(EvidenceSchema).min(1),

@@ -95,3 +95,19 @@ describe('stable claim identity', () => {
     expect(stableClaimId({ ...canonical, quantity: 0 })).not.toBe(stableClaimId(canonical));
   });
 });
+
+
+describe('canonical event identity', () => {
+  it('deduplicates equivalent event instants and stores the UTC representation', () => {
+    const a = { ...claim, eventDate: '2020-01-04T10:00:00+01:00' };
+    const b = { ...claim, eventDate: '2020-01-04T09:00:00Z' };
+    expect(stableClaimId(a)).toBe(stableClaimId(b));
+    const result = run({ ...raw, claims: [a, b] });
+    expect(result.claims).toHaveLength(1);
+    expect(result.claims[0].eventDate).toBe('2020-01-04T09:00:00.000Z');
+  });
+  it('keeps date-only events distinct from known instants', () => {
+    expect(stableClaimId({ ...claim, eventDate: '2020-01-04' })).not.toBe(
+      stableClaimId({ ...claim, eventDate: '2020-01-04T00:00:00Z' }));
+  });
+});

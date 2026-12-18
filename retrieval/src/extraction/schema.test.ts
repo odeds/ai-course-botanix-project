@@ -85,3 +85,15 @@ describe('raw extraction schemas', () => {
     expect(ExtractedClaimSchema.safeParse({ ...claim, predicate: 'NOT_YET_CHECKED', evidence: [{ messageId: 'missing', quote: 'invented' }] }).success).toBe(true);
   });
 });
+
+
+describe('event dates', () => {
+  it.each(['next Tuesday', '2020-02-30', '2020-01-03T16:13:00', '2020-13-01', ''])('rejects ambiguous or invalid event date %j', eventDate => {
+    expect(ExtractedClaimSchema.safeParse({ ...claim, eventDate }).success).toBe(false);
+  });
+  it('preserves date-only precision and normalizes offset timestamps', () => {
+    expect(ExtractedClaimSchema.parse({ ...claim, eventDate: '2020-01-03' }).eventDate).toBe('2020-01-03');
+    expect(ExtractedClaimSchema.parse({ ...claim, eventDate: '2020-01-03T16:13:00+01:00' }).eventDate).toBe('2020-01-03T15:13:00.000Z');
+    expect(ExtractedClaimSchema.parse(claim)).not.toHaveProperty('eventDate');
+  });
+});

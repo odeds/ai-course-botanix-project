@@ -1,5 +1,374 @@
 {
-  "version": "1",
-  "registryVersion": "1",
-  "decisions": []
+  "version": "2",
+  "registryVersion": "2",
+  "decisions": [
+    {
+      "threadId": "THR-002",
+      "name": "Selssen",
+      "kind": "organization",
+      "canonicalId": "organization-selssen",
+      "evidence": {
+        "messageId": "MSG-002",
+        "quote": "Selssen is our only supplier for these seeds"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "threadId": "THR-002",
+      "name": "lemon balm",
+      "kind": "product",
+      "canonicalId": "product-001",
+      "evidence": {
+        "messageId": "MSG-002",
+        "quote": "monthly call-off for lemon balm. Selssen is our only supplier for these seeds"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "seed"
+    },
+    {
+      "threadId": "THR-002",
+      "name": "lemon balm seeds",
+      "kind": "product",
+      "canonicalId": "product-001",
+      "evidence": {
+        "messageId": "MSG-002",
+        "quote": "monthly call-off for lemon balm. Selssen is our only supplier for these seeds"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "seed"
+    },
+    {
+      "threadId": "THR-002",
+      "name": "lemon balm",
+      "kind": "product",
+      "canonicalId": "product-001",
+      "evidence": {
+        "messageId": "MSG-005",
+        "quote": "600 lemon balm seeds"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "seed"
+    },
+    {
+      "threadId": "THR-002",
+      "name": "lemon balm seeds",
+      "kind": "product",
+      "canonicalId": "product-001",
+      "evidence": {
+        "messageId": "MSG-005",
+        "quote": "600 lemon balm seeds"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "seed"
+    },
+    {
+      "threadId": "THR-012",
+      "name": "lemon balm",
+      "kind": "product",
+      "canonicalId": "product-001",
+      "evidence": {
+        "messageId": "MSG-017",
+        "quote": "lemon balm seeds"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "seed"
+    },
+    {
+      "threadId": "THR-012",
+      "name": "lemon balm seeds",
+      "kind": "product",
+      "canonicalId": "product-001",
+      "evidence": {
+        "messageId": "MSG-017",
+        "quote": "lemon balm seeds"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "seed"
+    },
+    {
+      "threadId": "THR-012",
+      "name": "lemon balm",
+      "kind": "product",
+      "canonicalId": "product-001",
+      "evidence": {
+        "messageId": "MSG-018",
+        "quote": "per 100 seeds sown"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "seed"
+    },
+    {
+      "threadId": "THR-012",
+      "name": "lemon balm seeds",
+      "kind": "product",
+      "canonicalId": "product-001",
+      "evidence": {
+        "messageId": "MSG-018",
+        "quote": "per 100 seeds sown"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "seed"
+    },
+    {
+      "threadId": "THR-012",
+      "name": "lemon balm",
+      "kind": "product",
+      "canonicalId": "product-002",
+      "evidence": {
+        "messageId": "MSG-018",
+        "quote": "fresh lemon balm"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "fresh"
+    },
+    {
+      "threadId": "THR-012",
+      "name": "fresh lemon balm",
+      "kind": "product",
+      "canonicalId": "product-002",
+      "evidence": {
+        "messageId": "MSG-018",
+        "quote": "fresh lemon balm"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "fresh"
+    },
+    {
+      "threadId": "THR-019",
+      "name": "lemon balm",
+      "kind": "product",
+      "canonicalId": "product-002",
+      "evidence": {
+        "messageId": "MSG-031",
+        "quote": "fresh lemon balm"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "fresh"
+    },
+    {
+      "threadId": "THR-019",
+      "name": "fresh lemon balm",
+      "kind": "product",
+      "canonicalId": "product-002",
+      "evidence": {
+        "messageId": "MSG-031",
+        "quote": "fresh lemon balm"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "fresh"
+    },
+    {
+      "threadId": "THR-033",
+      "name": "lemon balm",
+      "kind": "product",
+      "canonicalId": "product-002",
+      "evidence": {
+        "messageId": "MSG-047",
+        "quote": "fresh lemon balm"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "fresh"
+    },
+    {
+      "threadId": "THR-033",
+      "name": "fresh lemon balm",
+      "kind": "product",
+      "canonicalId": "product-002",
+      "evidence": {
+        "messageId": "MSG-047",
+        "quote": "fresh lemon balm"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "fresh"
+    },
+    {
+      "threadId": "THR-041",
+      "name": "lemon balm",
+      "kind": "product",
+      "canonicalId": "product-002",
+      "evidence": {
+        "messageId": "MSG-057",
+        "quote": "fresh lemon balm"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "fresh"
+    },
+    {
+      "threadId": "THR-041",
+      "name": "fresh lemon balm",
+      "kind": "product",
+      "canonicalId": "product-002",
+      "evidence": {
+        "messageId": "MSG-057",
+        "quote": "fresh lemon balm"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "fresh"
+    },
+    {
+      "threadId": "THR-022",
+      "name": "lemon balm",
+      "kind": "product",
+      "canonicalId": "product-001",
+      "evidence": {
+        "messageId": "MSG-036",
+        "quote": "lemon balm seeds"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "seed"
+    },
+    {
+      "threadId": "THR-022",
+      "name": "lemon balm seeds",
+      "kind": "product",
+      "canonicalId": "product-001",
+      "evidence": {
+        "messageId": "MSG-036",
+        "quote": "lemon balm seeds"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "seed"
+    },
+    {
+      "threadId": "THR-036",
+      "name": "lemon balm",
+      "kind": "product",
+      "canonicalId": "product-001",
+      "evidence": {
+        "messageId": "MSG-052",
+        "quote": "lemon balm seeds"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "seed"
+    },
+    {
+      "threadId": "THR-036",
+      "name": "lemon balm seeds",
+      "kind": "product",
+      "canonicalId": "product-001",
+      "evidence": {
+        "messageId": "MSG-052",
+        "quote": "lemon balm seeds"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "seed"
+    },
+    {
+      "threadId": "THR-043",
+      "name": "Steph",
+      "kind": "person",
+      "canonicalId": "person-steph",
+      "evidence": {
+        "messageId": "MSG-061",
+        "quote": "I'll check with Steph. He's running the Centella project for Shannel"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "threadId": "THR-043",
+      "name": "Centella project",
+      "kind": "project",
+      "canonicalId": "project-centella-shannel",
+      "evidence": {
+        "messageId": "MSG-061",
+        "quote": "Centella project for Shannel"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "threadId": "THR-043",
+      "name": "Centella project for Shannel",
+      "kind": "project",
+      "canonicalId": "project-centella-shannel",
+      "evidence": {
+        "messageId": "MSG-061",
+        "quote": "Centella project for Shannel"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "threadId": "THR-043",
+      "name": "Shannel",
+      "kind": "organization",
+      "canonicalId": "organization-shannel",
+      "evidence": {
+        "messageId": "MSG-061",
+        "quote": "for Shannel"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "threadId": "THR-043",
+      "name": "Centella",
+      "kind": "plant",
+      "canonicalId": "plant-centella",
+      "evidence": {
+        "messageId": "MSG-061",
+        "quote": "Centella project"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "threadId": "THR-046",
+      "name": "Diego",
+      "kind": "person",
+      "canonicalId": "person-diego",
+      "evidence": {
+        "messageId": "MSG-067",
+        "quote": "Diego, could you get"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "threadId": "THR-047",
+      "name": "Michael",
+      "kind": "person",
+      "canonicalId": "person-michael",
+      "evidence": {
+        "messageId": "MSG-068",
+        "quote": "Hi Michael"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "threadId": "THR-047",
+      "name": "Michael",
+      "kind": "person",
+      "canonicalId": "person-michael",
+      "evidence": {
+        "messageId": "MSG-070",
+        "quote": "Michael,"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18"
+    }
+  ]
 }

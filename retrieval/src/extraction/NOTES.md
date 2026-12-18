@@ -55,3 +55,10 @@ resolveClaims validates raw structure and predicates, checks literal evidence, a
 ## Final implementation commit
 
 See HANDOFF.md for batch CLI, cache, transactional Neo4j writes, explicit rebuild and outstanding acceptance checks. No PR 9 dependencies. The reviewed registry is incomplete; do not interpret empty or partial graph output as completed task acceptance.
+
+
+## Review fixes — default identities, event dates and batch diagnostics
+
+Default registry/reviews v2 now resolve core source-backed examples without caller-supplied mappings. `shared/IDENTITY_REVIEW.md` records the scope and remaining identity gaps. Real-source regression fixtures verify supply, planning yield, leadership/client and pickup acceptance; unknown forms and unsupported contexts still stay unresolved.
+
+Event dates accept valid ISO dates or offset timestamps only. Timestamps normalize to UTC before storage and stable-ID hashing; date-only values retain their precision. Adopt the normalization with an explicit derived-claim rebuild. Batch validation failures retain their stage, claim-specific details and original generation. Cache stores provider output before application validation so schema-invalid output can be diagnosed and replayed without another paid call. Reports/cache contain email content and must remain private. No live model/database validation is implied.

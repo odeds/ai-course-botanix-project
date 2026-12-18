@@ -36,3 +36,30 @@ describe('batch and cache',()=>{
    } finally {await rm(dir,{recursive:true,force:true});}
  });
 });
+
+
+describe('batch validation diagnostics', () => {
+ const registry = new IdentityRegistry({version:'1',entities:[]});
+ const reviews = {version:'1',registryVersion:'1',decisions:[]};
+ const entity = {localId:'p',name:'Morgan',kind:'person'};
+ const claim = {predicate:'PICKUP_ACCEPTED',subjectId:'p',contextIds:[],assertedAt:thread.messages[0].sent_at,modality:'requested',evidence:[{messageId:'M1',quote:'test'}]};
+ it('reports predicate stage, claim index, violated rules and original output', async () => {
+   const output = {entities:[entity],claims:[claim]};
+   const result = await runBatch([thread],{generate:async()=>({...generation,output})},registry,reviews);
+   expect(result.summary.failures).toBe(1);
+   expect(result.reports[0]).toMatchObject({threadId:'T1',validation:{stage:'predicate',details:expect.arrayContaining(['claims.0: Missing object','claims.0: Invalid modality']),generation:{output,model:'mock',usage:null}}});
+ });
+ it('retains schema-invalid generations on cache hits without another provider call', async () => {
+   const dir = await mkdtemp(join(tmpdir(),'botanix-rejected-cache-'));
+   try {
+     const output = {entities:[entity],claims:[{...claim,eventDate:'next Tuesday'}]};
+     const generate = vi.fn<LLMProvider['generate']>().mockResolvedValue({...generation,output});
+     const provider = cachedProvider({generate},dir,'mock','1','1');
+     const first = await runBatch([thread],provider,registry,reviews);
+     const again = await runBatch([thread],provider,registry,reviews);
+     expect(again).toEqual(first);
+     expect(generate).toHaveBeenCalledTimes(1);
+     expect(first.reports[0]).toMatchObject({validation:{stage:'schema',details:expect.arrayContaining([expect.stringContaining('claims.0.eventDate')]),generation:{output}}});
+   } finally {await rm(dir,{recursive:true,force:true});}
+ });
+});

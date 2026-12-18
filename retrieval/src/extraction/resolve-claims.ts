@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { EmailThread } from '../import/schema.js';
-import { ExtractionResultSchema, type ExtractedClaim } from './schema.js';
+import { EventDateSchema, ExtractionResultSchema, type ExtractedClaim } from './schema.js';
 import { validatePredicate } from './predicates.js';
 import { checkEvidence, type EvidenceIssue } from './evidence.js';
 import { createContextResolver, IdentityReviewsSchema, type IdentityResolution } from './context-resolver.js';
@@ -33,7 +33,7 @@ export function stableClaimId(claim: ExtractedClaim): string {
   const key = [
     'claim-v1', claim.predicate, claim.subjectId, claim.objectId ?? null,
     uniqueSorted(claim.contextIds), claim.value ?? null, claim.quantity ?? null,
-    claim.unit ?? null, claim.period ?? null, claim.eventDate ?? null,
+    claim.unit ?? null, claim.period ?? null, claim.eventDate === undefined ? null : EventDateSchema.parse(claim.eventDate),
     new Date(claim.assertedAt).toISOString(), claim.modality,
     uniqueSorted(claim.evidence.map(e => e.messageId)),
   ];

@@ -4,9 +4,9 @@ import { join } from 'node:path';
 import { z } from 'zod';
 import type { LLMProvider, Generation } from './provider.js';
 import type { ExtractionPrompt } from './prompt.js';
-import { ExtractionResultSchema } from './schema.js';
 
-const CachedSchema=z.strictObject({output:ExtractionResultSchema,model:z.string().min(1),usage:z.object({inputTokens:z.number().int().nonnegative(),outputTokens:z.number().int().nonnegative(),totalTokens:z.number().int().nonnegative()}).nullable()});
+// Cache provider output before application validation, including rejected shapes.
+const CachedSchema=z.strictObject({output:z.unknown(),model:z.string().min(1),usage:z.object({inputTokens:z.number().int().nonnegative(),outputTokens:z.number().int().nonnegative(),totalTokens:z.number().int().nonnegative()}).nullable()});
 export function cacheKey(prompt:ExtractionPrompt, fingerprint:string, registryVersion:string, reviewsVersion:string) {
   return createHash('sha256').update(JSON.stringify(['extraction-cache-v1',fingerprint,registryVersion,reviewsVersion,prompt])).digest('hex');
 }

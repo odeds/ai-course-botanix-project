@@ -37,5 +37,5 @@ export async function extract(thread: EmailThread, provider: LLMProvider): Promi
     const issues = checked.issues.filter(issue => issue.claimIndex === claimIndex);
     return issues.length ? [{ claimIndex, claim, issues }] : [];
   });
-  return { result: checked.result, model: generation.model, promptVersion: prompt.version, usage: generation.usage, evidenceStatus: 'literal-checked', rejectedClaims };
+  return { result: checked.result, model: generation.model, promptVersion: generation.promptVersion ?? prompt.version, usage: generation.usage, evidenceStatus: 'literal-checked', rejectedClaims };
 }

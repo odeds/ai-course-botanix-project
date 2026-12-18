@@ -70,3 +70,42 @@ describe('message-scoped source actors', () => {
     expect(prompt.system).toContain('omit objectId and still extract the complaint');
   });
 });
+
+describe('unresolved optional complaint roles', () => {
+  const product={localId:'product',name:'chamomile',kind:'product',form:'unknown'};
+  const recipient={localId:'recipient',name:'Michael',kind:'person'};
+  const complaint={...raw.claims[0],objectId:'product',contextIds:['product','recipient']};
+  it('preserves the core complaint, unresolved mentions and explicit omission diagnostics', async () => {
+    const run=resolveClaims(thread,{entities:[...raw.entities,product,recipient],claims:[complaint]},registry,reviews);
+    expect(run.rejectedClaims).toEqual([]);
+    expect(run.claims).toHaveLength(1);
+    expect(run.claims[0]).toMatchObject({predicate:'COMPLAINS_ABOUT',value:'out of stock',contextIds:[],resolutionIncomplete:true});
+    expect(run.claims[0].objectId).toBeUndefined();
+    expect(run.omittedRoles).toEqual([
+      {claimIndex:0,localId:'product',role:'object',reason:'unresolved-optional-role'},
+      {claimIndex:0,localId:'product',role:'context',reason:'unresolved-optional-role'},
+      {claimIndex:0,localId:'recipient',role:'context',reason:'unresolved-optional-role'},
+    ]);
+    expect(run.mentions).toContainEqual(expect.objectContaining({mention:product,status:'unresolved'}));
+    expect(run.entities).toHaveLength(1);
+    const query=vi.fn().mockResolvedValue({records:[{get:(key:string)=>key==='id'?source.message_id:source.body}]});
+    await writeKnowledge({run:query} as unknown as ManagedTransaction,thread,run);
+    expect(query.mock.calls).toContainEqual([expect.stringContaining('c.resolutionIncomplete=$resolutionIncomplete'),expect.objectContaining({resolutionIncomplete:true})]);
+  });
+  it('preserves the incomplete-resolution marker when equivalent core complaints deduplicate', () => {
+    for (const claims of [[complaint,raw.claims[0]],[raw.claims[0],complaint]]) {
+      const run=resolveClaims(thread,{entities:[...raw.entities,product,recipient],claims},registry,reviews);
+      expect(run.claims).toHaveLength(1);
+      expect(run.claims[0].resolutionIncomplete).toBe(true);
+    }
+  });
+  it('still rejects unresolved complaint subjects and required delivery products', () => {
+    const entities=[...raw.entities,product,recipient];
+    const missingSubject=resolveClaims(thread,{entities,claims:[{...complaint,subjectId:'recipient'}]},registry,reviews);
+    expect(missingSubject.claims).toEqual([]);
+    expect(missingSubject.omittedRoles).toEqual([]);
+    const required=resolveClaims(thread,{entities,claims:[{...complaint,predicate:'DELIVERY_REPORTED',value:undefined}]},registry,reviews);
+    expect(required.claims).toEqual([]);
+    expect(required.rejectedClaims[0]).toMatchObject({reason:'unresolved-roles'});
+  });
+});

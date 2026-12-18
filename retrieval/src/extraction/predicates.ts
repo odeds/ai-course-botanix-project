@@ -42,7 +42,7 @@ export const PREDICATES = {
   PICKUP_ACCEPTED: { description: 'Accepted pickup schedule', subject: actor, object: booking, context, modalities: ['booked'] },
   PICKUP_OCCURRED: { description: 'Reported pickup or courier departure; do not imply goods collected', subject: actor, object: booking, context, modalities: ['reported'] },
   PACKED_AT: { description: 'Reported packing time', subject: actor, object: product, context, modalities: ['reported'] },
-  DELIVERY_PROMISED: { description: 'Promised delivery, not proof of arrival', subject: actor, object: product, context, modalities: ['asserted', 'booked'] },
+  DELIVERY_PROMISED: { description: 'Promised delivery, not proof of arrival', subject: actor, object: product, context, modalities: ['asserted', 'booked'], units: ['seed', 'kg'], quantityMeaning: 'Promised quantity when explicitly stated' },
   DELIVERY_REPORTED: { description: 'Reported delivery or receipt', subject: actor, object: product, context, modalities: ['reported'], units: ['seed', 'kg'], quantityMeaning: 'Delivered quantity when known' },
 } as const satisfies Record<string, Definition>;
 

@@ -1,6 +1,6 @@
 {
-  "version": "2",
-  "registryVersion": "2",
+  "version": "3",
+  "registryVersion": "3",
   "decisions": [
     {
       "threadId": "THR-002",
@@ -366,6 +366,67 @@
       "evidence": {
         "messageId": "MSG-070",
         "quote": "Michael,"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "threadId": "THR-012",
+      "name": "saleable fresh lemon balm",
+      "kind": "product",
+      "canonicalId": "product-002",
+      "evidence": {
+        "messageId": "MSG-018",
+        "quote": "saleable fresh lemon balm"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18",
+      "form": "fresh"
+    },
+    {
+      "threadId": "THR-047",
+      "name": "Botanix",
+      "kind": "organization",
+      "canonicalId": "organization-botanix",
+      "evidence": {
+        "messageId": "MSG-068",
+        "quote": "pickup at Botanix"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "threadId": "THR-047",
+      "name": "Botanix",
+      "kind": "organization",
+      "canonicalId": "organization-botanix",
+      "evidence": {
+        "messageId": "MSG-070",
+        "quote": "van left Botanix"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "threadId": "THR-019",
+      "name": "Ellis",
+      "kind": "person",
+      "canonicalId": "person-ellis",
+      "evidence": {
+        "messageId": "MSG-031",
+        "quote": "Ellis, today's cut"
+      },
+      "reviewedBy": "Codex (source-text identity review)",
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "threadId": "THR-033",
+      "name": "Ellis",
+      "kind": "person",
+      "canonicalId": "person-ellis",
+      "evidence": {
+        "messageId": "MSG-047",
+        "quote": "Ellis, your usual"
       },
       "reviewedBy": "Codex (source-text identity review)",
       "reviewedAt": "2026-12-18"

@@ -17,6 +17,7 @@ export async function writeKnowledge(tx: ManagedTransaction, thread: EmailThread
     const props: Record<string, unknown> = { name:e.name, kind:e.kind, aliases:e.aliases };
     if (e.kind === 'plant') Object.assign(props, { commonName:e.commonName, scientificName:e.scientificName, scientificNameSourceUrl:e.scientificNameSource?.url ?? null, scientificNameSourceRecordId:e.scientificNameSource?.recordId ?? null, scientificNameReviewedBy:e.scientificNameSource?.reviewedBy ?? null, scientificNameReviewedAt:e.scientificNameSource?.reviewedAt ?? null });
     if (e.kind === 'product') props.form = e.form;
+    if (e.kind === 'source_actor') props.sourceMessageId = e.sourceMessageId;
     const result = await tx.run('MERGE (e:Entity {id:$id}) ON CREATE SET e.kind=$kind WITH e WHERE e.kind=$kind SET e += $props RETURN e.id AS id', { id:e.id, kind:e.kind, props });
     if (result.records.length !== 1) throw new Error('Canonical entity kind conflict: '+e.id);
   }
@@ -30,7 +31,7 @@ export async function writeKnowledge(tx: ManagedTransaction, thread: EmailThread
     }
   }
   for (const c of run.claims) {
-    await tx.run('MERGE (c:Claim {id:$id}) SET c.predicate=$predicate,c.value=$value,c.quantity=$quantity,c.unit=$unit,c.period=$period,c.eventDate=$eventDate,c.assertedAt=datetime($assertedAt),c.modality=$modality,c.extractionOwner="task02"', {id:c.id,predicate:c.predicate,value:c.value??null,quantity:c.quantity??null,unit:c.unit??null,period:c.period??null,eventDate:c.eventDate??null,assertedAt:c.assertedAt,modality:c.modality});
+    await tx.run('MERGE (c:Claim {id:$id}) SET c.predicate=$predicate,c.value=$value,c.quantity=$quantity,c.unit=$unit,c.period=$period,c.eventDate=$eventDate,c.assertedAt=datetime($assertedAt),c.modality=$modality,c.extractionOwner="task02",c.resolutionIncomplete=$resolutionIncomplete', {id:c.id,resolutionIncomplete:c.resolutionIncomplete??false,predicate:c.predicate,value:c.value??null,quantity:c.quantity??null,unit:c.unit??null,period:c.period??null,eventDate:c.eventDate??null,assertedAt:c.assertedAt,modality:c.modality});
     const roles: {type:string;id:string}[]=[{type:'SUBJECT',id:c.subjectId},...c.contextIds.map(id=>({type:'CONTEXT',id}))];
     if(c.objectId) roles.push({type:'OBJECT',id:c.objectId});
     for(const role of roles) {

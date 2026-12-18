@@ -22,7 +22,10 @@ const ProductSchema = z.strictObject({
 const OtherEntitySchema = z.strictObject({
   ...base, kind: z.enum(['person', 'organization', 'project', 'booking']),
 });
-export const CanonicalEntitySchema = z.union([PlantSchema, ProductSchema, OtherEntitySchema])
+const SourceActorSchema = z.strictObject({
+  ...base, kind: z.literal('source_actor'), sourceMessageId: NonBlank,
+});
+export const CanonicalEntitySchema = z.union([PlantSchema, ProductSchema, OtherEntitySchema, SourceActorSchema])
   .superRefine((entity, ctx) => {
     const issue = (path: string[], message: string) =>
       ctx.addIssue({ code: 'custom', path, message });

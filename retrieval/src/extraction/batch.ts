@@ -7,12 +7,15 @@ import { resolveClaims } from './resolve-claims.js';
 export async function runBatch(threads:EmailThread[],provider:LLMProvider,registry:IdentityRegistry,reviews:unknown) {
   const entries: {thread:EmailThread;run:ReturnType<typeof resolveClaims>}[]=[];
   const reports: unknown[]=[];
-  let failures=0, rejected=0, claims=0;
+  let failures=0, rejected=0, claims=0, extractedClaims=0, emptyThreads=0;
   for(const thread of threads) {
     try {
       const extraction=await extract(thread,provider);
       const run=resolveClaims(thread,extraction.result,registry,reviews);
       entries.push({thread,run});
+      const rawCount = extraction.result.claims.length + extraction.rejectedClaims.length;
+      extractedClaims += rawCount;
+      if (rawCount === 0) emptyThreads++;
       claims+=run.claims.length;
       rejected+=extraction.rejectedClaims.length+run.rejectedClaims.length;
       reports.push({threadId:thread.thread_id,extraction, resolution:run});
@@ -27,5 +30,5 @@ export async function runBatch(threads:EmailThread[],provider:LLMProvider,regist
       });
     }
   }
-  return {entries,reports,summary:{threads:threads.length,failures,rejected,claims}};
+  return {entries,reports,summary:{threads:threads.length,failures,rejected,claims,extractedClaims,emptyThreads}};
 }

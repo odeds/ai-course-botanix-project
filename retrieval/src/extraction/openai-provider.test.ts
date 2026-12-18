@@ -4,7 +4,7 @@ import { ExtractionResultSchema } from './schema.js';
 
 const config = { apiKey: 'test-key', model: 'test-model', timeoutMs: 1000, maxOutputTokens: 4096 };
 const prompt = { version: '1', system: 'Extract JSON. Omit unknown optional fields.', user: '{"messages":[]}' };
-const output = { entities: [{ localId: 'e1', name: 'Morgan', kind: 'person', form: null }], claims: [] };
+const output = { entities: [{ localId: 'e1', name: 'Morgan', kind: 'person', form: null, sourceMessageId: null }], claims: [] };
 const envelope = {
   status: 'completed', model: 'test-model-snapshot',
   output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify(output) }] }],
@@ -33,6 +33,12 @@ describe('OpenAI provider', () => {
     expect(result.model).toBe('test-model-snapshot');
     expect(result.usage).toEqual({ inputTokens: 10, outputTokens: 5, totalTokens: 15 });
     expect(ExtractionResultSchema.parse(result.output)).toEqual({ entities: [{ localId: 'e1', name: 'Morgan', kind: 'person' }], claims: [] });
+  });
+  it('preserves a source actor message reference through the strict wire adapter', async () => {
+    const data = { entities: [{localId:'speaker',name:'Sender of M1',kind:'source_actor',form:null,sourceMessageId:'M1'}], claims:[] };
+    const response = { ...envelope, output: [{type:'message',content:[{type:'output_text',text:JSON.stringify(data)}]}] };
+    const result = await new OpenAIProvider(config, mock(response)).generate(prompt);
+    expect(ExtractionResultSchema.parse(result.output).entities[0]).toEqual({localId:'speaker',name:'Sender of M1',kind:'source_actor',sourceMessageId:'M1'});
   });
   it('normalizes nullable claim fields without removing numeric zero', async () => {
     const claim = { predicate: 'MONTHLY_SUPPLY', subjectId: 'e1', objectId: 'e2', contextIds: [], value: null, quantity: 0, unit: 'seed', period: 'month', eventDate: null, assertedAt: '2020-01-03T10:00:00Z', modality: 'reported', evidence: [{ messageId: 'M1', quote: 'No seeds this month.' }] };

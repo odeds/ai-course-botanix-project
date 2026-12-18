@@ -15,12 +15,12 @@ type Definition = {
   quantityMeaning?: string;
 };
 
-const actor = { kinds: ['person', 'organization'], description: 'Actor explicitly identified in the source' } as const;
+const actor = { kinds: ['person', 'organization', 'source_actor'], description: 'Actor explicitly identified in the source' } as const;
 const org = { kinds: ['organization'], description: 'Organization' } as const;
 const product = { kinds: ['product'], description: 'Specific product form when known' } as const;
 const project = { kinds: ['project'], description: 'Project' } as const;
 const booking = { kinds: ['booking'], description: 'Shared pickup booking identity' } as const;
-const context = { kinds: ['person', 'organization', 'product', 'project', 'booking'], description: 'Explicitly relevant participant, product, project or booking' } as const;
+const context = { kinds: ['person', 'organization', 'product', 'project', 'booking', 'source_actor'], description: 'Explicitly relevant participant, product, project or booking' } as const;
 
 export const COMPLAINT_CATEGORIES = [
   'late delivery', 'out of stock', 'packaging', 'quality/consistency',
@@ -37,12 +37,12 @@ export const PREDICATES = {
   EXCLUSIVE_SUPPLIER: { description: 'Only supplier of a product for the identified customer', subject: org, object: product, context: org, modalities: ['asserted', 'reported', 'inferred'] },
   MONTHLY_SUPPLY: { description: 'Recurring supply commitment or request, not an individual delivery', subject: org, object: product, context: org, modalities: ['asserted', 'requested', 'booked', 'reported'], units: ['seed', 'kg'], period: 'month', quantityMeaning: 'Quantity supplied per month' },
   PLANNING_YIELD: { description: 'Estimated fresh output per 100 seeds sown; not actual yield', subject: product, object: product, modalities: ['asserted', 'reported'], units: ['kg'], period: '100 seeds', quantityMeaning: 'Kilograms of output per 100 seeds of input' },
-  MONTHLY_ORDER: { description: 'Recurring customer order', subject: org, object: product, context: org, modalities: ['asserted', 'requested', 'booked', 'reported'], units: ['seed', 'kg'], period: 'month', quantityMeaning: 'Quantity ordered per month' },
+  MONTHLY_ORDER: { description: 'Recurring customer order', subject: actor, object: product, context: org, modalities: ['asserted', 'requested', 'booked', 'reported'], units: ['seed', 'kg'], period: 'month', quantityMeaning: 'Quantity ordered per month' },
   PICKUP_REQUESTED: { description: 'Requested pickup schedule', subject: actor, object: booking, context, modalities: ['requested'] },
   PICKUP_ACCEPTED: { description: 'Accepted pickup schedule', subject: actor, object: booking, context, modalities: ['booked'] },
   PICKUP_OCCURRED: { description: 'Reported pickup or courier departure; do not imply goods collected', subject: actor, object: booking, context, modalities: ['reported'] },
   PACKED_AT: { description: 'Reported packing time', subject: actor, object: product, context, modalities: ['reported'] },
-  DELIVERY_PROMISED: { description: 'Promised delivery, not proof of arrival', subject: actor, object: product, context, modalities: ['asserted', 'booked'] },
+  DELIVERY_PROMISED: { description: 'Promised delivery, not proof of arrival', subject: actor, object: product, context, modalities: ['asserted', 'booked'], units: ['seed', 'kg'], quantityMeaning: 'Promised quantity when explicitly stated' },
   DELIVERY_REPORTED: { description: 'Reported delivery or receipt', subject: actor, object: product, context, modalities: ['reported'], units: ['seed', 'kg'], quantityMeaning: 'Delivered quantity when known' },
 } as const satisfies Record<string, Definition>;
 

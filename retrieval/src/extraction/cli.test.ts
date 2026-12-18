@@ -29,7 +29,7 @@ describe('extraction CLI', () => {
     expect(JSON.parse(deps.stdout.mock.calls[0][0])).toEqual({
       threadId: 'T1', subject: 'Trial', messageCount: 1, mode: 'extraction',
       evidenceStatus: 'literal-checked', rejectedClaims: [], result: { entities, claims: [claim] },
-      model: 'mock', promptVersion: '1', usage: { inputTokens: 10, outputTokens: 5, totalTokens: 15 },
+      model: 'mock', promptVersion: '2', usage: { inputTokens: 10, outputTokens: 5, totalTokens: 15 },
     });
     expect(deps.stderr).not.toHaveBeenCalled();
   });

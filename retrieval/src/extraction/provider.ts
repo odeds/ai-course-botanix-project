@@ -8,6 +8,8 @@ export interface TokenUsage {
 
 export interface Generation {
   output: unknown;
+  /** Historical prompt version when replaying captured output. */
+  promptVersion?: string;
   model: string;
   usage: TokenUsage | null;
 }

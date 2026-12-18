@@ -62,3 +62,13 @@ See HANDOFF.md for batch CLI, cache, transactional Neo4j writes, explicit rebuil
 Default registry/reviews v2 now resolve core source-backed examples without caller-supplied mappings. `shared/IDENTITY_REVIEW.md` records the scope and remaining identity gaps. Real-source regression fixtures verify supply, planning yield, leadership/client and pickup acceptance; unknown forms and unsupported contexts still stay unresolved.
 
 Event dates accept valid ISO dates or offset timestamps only. Timestamps normalize to UTC before storage and stable-ID hashing; date-only values retain their precision. Adopt the normalization with an explicit derived-claim rebuild. Batch validation failures retain their stage, claim-specific details and original generation. Cache stores provider output before application validation so schema-invalid output can be diagnosed and replayed without another paid call. Reports/cache contain email content and must remain private. No live model/database validation is implied.
+
+
+## Live report coverage correction
+
+The uploaded v1 report exposed omitted complaints (unnamed authors), missing reviewed pronoun antecedents, unresolved products and a non-contiguous packing quote. Prompt v2 makes message-scoped source_actor explicit and reinforces contiguous evidence and multiple claims per thread. Schema, strict transport, predicate roles, canonical IDs, source validation and persistence all support this new shared-contract kind. Named identities and product forms retain their existing checks. Batch summaries expose extractedClaims and emptyThreads. Tests cover real source passages with simulated output; a new model run is required to measure improved coverage.
+
+
+## Live v2 report corrections and replay
+
+All three failed threads carried explicit seed/kg quantities on DELIVERY_PROMISED, which previously had no allowed units. The dictionary now permits those units. Complaint-only optional role projection retains valid core complaints while reporting omittedRoles and persisting resolutionIncomplete; required subjects, all other predicate roles, exact quotes and contextual identity checks remain enforced. Registry/reviews v3 add only source-reviewed alias/recipient/organization entries. --replay-report revalidates historical raw generations without new API calls, including reconstructing evidence-rejected claims at their original indexes. The complete supplied v2 report replays to 46 accepted / 12 rejected / 0 failures / 1 empty thread; cloud writes remain unverified here.

@@ -1,5 +1,5 @@
 {
-  "version": "2",
+  "version": "3",
   "entities": [
     {
       "id": "booking-001",
@@ -30,7 +30,8 @@
       "kind": "product",
       "form": "fresh",
       "aliases": [
-        "lemon balm"
+        "lemon balm",
+        "saleable fresh lemon balm"
       ]
     },
     {
@@ -77,6 +78,18 @@
       "commonName": "Centella",
       "kind": "plant",
       "scientificName": null,
+      "aliases": []
+    },
+    {
+      "id": "organization-botanix",
+      "name": "Botanix",
+      "kind": "organization",
+      "aliases": []
+    },
+    {
+      "id": "person-ellis",
+      "name": "Ellis",
+      "kind": "person",
       "aliases": []
     }
   ]

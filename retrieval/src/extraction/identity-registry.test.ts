@@ -10,7 +10,7 @@ const registry = (entities: unknown[]) => new IdentityRegistry({ version: 'test-
 describe('canonical identity registry', () => {
   it('loads the committed source-reviewed registry', async () => {
     const r = await loadIdentityRegistry();
-    expect(r.version).toBe('2');
+    expect(r.version).toBe('3');
     expect(r.get('booking-001')).toMatchObject({ name: 'PU-317', kind: 'booking' });
     expect(r.get('plant-001')).toMatchObject({ scientificName: null });
     expect(r.get('product-001')).toMatchObject({ form: 'seed' });

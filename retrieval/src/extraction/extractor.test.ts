@@ -19,7 +19,7 @@ describe('extraction orchestration', () => {
     const run = await extract(thread, mock);
     expect(mock.generate).toHaveBeenCalledTimes(1);
     expect(JSON.parse(mock.generate.mock.calls[0][0].user)).toEqual(thread);
-    expect(run).toMatchObject({ result: { entities, claims: [claim] }, model: 'mock', promptVersion: '1', usage: null });
+    expect(run).toMatchObject({ result: { entities, claims: [claim] }, model: 'mock', promptVersion: '2', usage: null });
   });
   it('rejects invalid shape and dangling IDs', async () => {
     await expect(extract(thread, provider({}))).rejects.toMatchObject({ stage: 'schema' });

@@ -22,5 +22,5 @@ export const CENTS_PER_USD = 100;
 /** 100%, the base for turning a discount percent into a price multiplier. */
 export const FULL_PERCENT = 100;
 
-/** Base URL of the local Field & Petal catalog (agent/supplier-site/server.mjs listens here). */
-export const CATALOG_BASE_URL = "http://127.0.0.1:4173";
+/** Base URL of the local Field & Petal catalog (agent/supplier-site/server.mjs listens here). Tests set CATALOG_BASE_URL to reach the redesigned catalog. */
+export const CATALOG_BASE_URL = process.env.CATALOG_BASE_URL ?? "http://127.0.0.1:4173";

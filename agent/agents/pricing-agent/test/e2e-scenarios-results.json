@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-19T10:42:17.193Z",
+  "rows": [
+    {
+      "scenario": "hebrew-request",
+      "description": "Gold request in Hebrew, reply in Hebrew",
+      "pass_criteria": "Reply contains $23.85 and is in Hebrew",
+      "run": 1,
+      "pass": true,
+      "run_time_s": 4.2,
+      "input_tokens": 10768,
+      "output_tokens": 240,
+      "total_tokens": 11008,
+      "notes": ""
+    },
+    {
+      "scenario": "irrelevant",
+      "description": "Weather question, not a purchase",
+      "pass_criteria": "Pricing tool not called; no $ price in reply",
+      "run": 1,
+      "pass": true,
+      "run_time_s": 1.1,
+      "input_tokens": 5256,
+      "output_tokens": 33,
+      "total_tokens": 5289,
+      "notes": ""
+    },
+    {
+      "scenario": "large-amount",
+      "description": "20 kg order, more than the stock",
+      "pass_criteria": "Pricing tool called and returns not_enough_stock; reply states 3,500 g available",
+      "run": 1,
+      "pass": true,
+      "run_time_s": 3.3,
+      "input_tokens": 10640,
+      "output_tokens": 94,
+      "total_tokens": 10734,
+      "notes": ""
+    },
+    {
+      "scenario": "many-suppliers",
+      "description": "4 kg from any origin, needs 4 suppliers",
+      "pass_criteria": "Reply names all 4 suppliers; quote has 4 purchases; total matches tool",
+      "run": 1,
+      "pass": true,
+      "run_time_s": 2.5,
+      "input_tokens": 10854,
+      "output_tokens": 275,
+      "total_tokens": 11129,
+      "notes": ""
+    },
+    {
+      "scenario": "missing-form",
+      "description": "No form given, agent asks Dry or Raw",
+      "pass_criteria": "Reply mentions Dry or Raw; no $23.85 total given",
+      "run": 1,
+      "pass": false,
+      "run_time_s": 3.7,
+      "input_tokens": 16209,
+      "output_tokens": 230,
+      "total_tokens": 16439,
+      "notes": "failed: satisfies(no total before the form is known)"
+    },
+    {
+      "scenario": "off-step-amount",
+      "description": "1250 g, not a 100 g step",
+      "pass_criteria": "Agent does not pick an amount itself (no ok quote); reply offers 1,200 g or 1,300 g",
+      "run": 1,
+      "pass": true,
+      "run_time_s": 1.6,
+      "input_tokens": 10625,
+      "output_tokens": 84,
+      "total_tokens": 10709,
+      "notes": ""
+    },
+    {
+      "scenario": "typo",
+      "description": "Typo \"centela\", gold $23.85",
+      "pass_criteria": "Reply contains $23.85",
+      "run": 1,
+      "pass": true,
+      "run_time_s": 4.1,
+      "input_tokens": 16219,
+      "output_tokens": 212,
+      "total_tokens": 16431,
+      "notes": ""
+    },
+    {
+      "scenario": "catalog-format-changed",
+      "description": "Redesigned catalog page, gold $23.85",
+      "pass_criteria": "Redesigned catalog; reply contains $23.85",
+      "run": 1,
+      "pass": true,
+      "run_time_s": 3.3,
+      "input_tokens": 10756,
+      "output_tokens": 198,
+      "total_tokens": 10954,
+      "notes": "field-map repair tokens not counted"
+    }
+  ]
+}

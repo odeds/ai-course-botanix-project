@@ -9,6 +9,8 @@
     "build": "cd agents/botanix && eve build",
     "dev": "node scripts/dev.mjs",
     "test": "node --test scripts/test/*.test.mjs supplier-site/test/*.test.mjs agents/pricing-agent/test/*.test.ts",
+    "e2e:token-compare": "node scripts/e2e-token-compare.mjs",
+    "e2e:scenarios": "node scripts/e2e-scenarios.mjs",
     "typecheck": "tsc"
   },
   "dependencies": {

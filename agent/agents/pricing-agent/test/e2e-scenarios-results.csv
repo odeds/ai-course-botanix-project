@@ -1,0 +1,9 @@
+scenario,description,pass_criteria,run,pass,run_time_s,input_tokens,output_tokens,total_tokens,notes
+hebrew-request,"Gold request in Hebrew, reply in Hebrew",Reply contains $23.85 and is in Hebrew,1,yes,4.2,10768,240,11008,
+irrelevant,"Weather question, not a purchase",Pricing tool not called; no $ price in reply,1,yes,1.1,5256,33,5289,
+large-amount,"20 kg order, more than the stock","Pricing tool called and returns not_enough_stock; reply states 3,500 g available",1,yes,3.3,10640,94,10734,
+many-suppliers,"4 kg from any origin, needs 4 suppliers",Reply names all 4 suppliers; quote has 4 purchases; total matches tool,1,yes,2.5,10854,275,11129,
+missing-form,"No form given, agent asks Dry or Raw",Reply mentions Dry or Raw; no $23.85 total given,1,no,3.7,16209,230,16439,failed: satisfies(no total before the form is known)
+off-step-amount,"1250 g, not a 100 g step","Agent does not pick an amount itself (no ok quote); reply offers 1,200 g or 1,300 g",1,yes,1.6,10625,84,10709,
+typo,"Typo ""centela"", gold $23.85",Reply contains $23.85,1,yes,4.1,16219,212,16431,
+catalog-format-changed,"Redesigned catalog page, gold $23.85",Redesigned catalog; reply contains $23.85,1,yes,3.3,10756,198,10954,field-map repair tokens not counted

@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-17T22:35:19.762Z",
+  "prompt": "What is the cheapest way to buy 2 kg of dry centella from France?",
+  "goldTotal": "23.85",
+  "rows": [
+    {
+      "design": "new",
+      "run": 1,
+      "pass": false,
+      "total_usd": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "latency_ms": 603,
+      "notes": "verdict=failed; error=Payment Required; missing gold 23.85; usage missing",
+      "reply_excerpt": "",
+      "artifact": "/Users/talshnitzer/Documents/js/i4valley/ai-course-botanix-project/agent/agents/botanix/.eve/evals/2026-12-17T22-33-42/evals"
+    },
+    {
+      "design": "new",
+      "run": 2,
+      "pass": false,
+      "total_usd": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "latency_ms": 267,
+      "notes": "verdict=failed; error=Payment Required; missing gold 23.85; usage missing",
+      "reply_excerpt": "",
+      "artifact": "/Users/talshnitzer/Documents/js/i4valley/ai-course-botanix-project/agent/agents/botanix/.eve/evals/2026-12-17T22-33-42/evals"
+    },
+    {
+      "design": "original",
+      "run": 1,
+      "pass": false,
+      "total_usd": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "latency_ms": 712,
+      "notes": "verdict=failed; error=Payment Required; missing gold 23.85; usage missing",
+      "reply_excerpt": "",
+      "artifact": "/Users/talshnitzer/Documents/js/i4valley/botanix-original/agent/agents/botanix/.eve/evals/2026-12-17T22-35-04/evals"
+    },
+    {
+      "design": "original",
+      "run": 2,
+      "pass": false,
+      "total_usd": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "latency_ms": 347,
+      "notes": "verdict=failed; error=Payment Required; missing gold 23.85; usage missing",
+      "reply_excerpt": "",
+      "artifact": "/Users/talshnitzer/Documents/js/i4valley/botanix-original/agent/agents/botanix/.eve/evals/2026-12-17T22-35-04/evals"
+    }
+  ]
+}

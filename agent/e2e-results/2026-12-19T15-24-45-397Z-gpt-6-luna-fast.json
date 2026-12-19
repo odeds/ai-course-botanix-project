@@ -1,0 +1,2178 @@
+{
+  "model": "gpt-6-luna-fast",
+  "repeat": 3,
+  "passed": 42,
+  "total": 42,
+  "results": [
+    {
+      "id": "assignment",
+      "attempt": 1,
+      "says": [
+        "i want 2kg of dry centella from france. which suppliers will give me the cheapest deal?"
+      ],
+      "pass": "Reply has $23.85, both suppliers and both lines",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "ok",
+            "requestedGrams": 2000,
+            "totalUsd": 23.85,
+            "purchases": [
+              {
+                "supplier": "Juniper & Row",
+                "amount": 1500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / kg",
+                "discountPercent": 5,
+                "lineUsd": 14.25
+              },
+              {
+                "supplier": "Stone Mill Botanicals",
+                "amount": 500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / 500 g",
+                "discountPercent": 4,
+                "lineUsd": 9.6
+              }
+            ],
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France"
+          }
+        }
+      ],
+      "replies": [
+        "The cheapest deal for 2 kg of dry centella from France is:\n\n- **Juniper & Row:** 1,500 g of dry gotu kola — list price **$10.00/kg**, 5% discount, line price **$14.25**\n- **Stone Mill Botanicals:** 500 g of dry gotu kola — list price **$10.00/500 g**, 4% discount, line price **$9.60**\n\n**Total: $23.85**\n\n[View the catalog listing](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)"
+      ],
+      "tokens": 10431,
+      "steps": 2,
+      "reply": "The cheapest deal for 2 kg of dry centella from France is:\n\n- **Juniper & Row:** 1,500 g of dry gotu kola — list price **$10.00/kg**, 5% discount, line price **$14.25**\n- **Stone Mill Botanicals:** 500 g of dry gotu kola — list price **$10.00/500 g**, 4% discount, line price **$9.60**\n\n**Total: $23.85**\n\n[View the catalog listing](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)",
+      "seconds": 4.91,
+      "passed": true
+    },
+    {
+      "id": "assignment",
+      "attempt": 2,
+      "says": [
+        "i want 2kg of dry centella from france. which suppliers will give me the cheapest deal?"
+      ],
+      "pass": "Reply has $23.85, both suppliers and both lines",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "ok",
+            "requestedGrams": 2000,
+            "totalUsd": 23.85,
+            "purchases": [
+              {
+                "supplier": "Juniper & Row",
+                "amount": 1500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / kg",
+                "discountPercent": 5,
+                "lineUsd": 14.25
+              },
+              {
+                "supplier": "Stone Mill Botanicals",
+                "amount": 500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / 500 g",
+                "discountPercent": 4,
+                "lineUsd": 9.6
+              }
+            ],
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France"
+          }
+        }
+      ],
+      "replies": [
+        "The cheapest way to get 2 kg of dry centella from France is:\n\n- **Juniper & Row** — 1,500 g of dry gotu kola; list price **$10.00/kg**, 5% discount, line price **$14.25**\n- **Stone Mill Botanicals** — 500 g of dry gotu kola; list price **$10.00/500 g**, 4% discount, line price **$9.60**\n\n**Total: $23.85**\n\n[View the catalog results](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)"
+      ],
+      "tokens": 10434,
+      "steps": 2,
+      "reply": "The cheapest way to get 2 kg of dry centella from France is:\n\n- **Juniper & Row** — 1,500 g of dry gotu kola; list price **$10.00/kg**, 5% discount, line price **$14.25**\n- **Stone Mill Botanicals** — 500 g of dry gotu kola; list price **$10.00/500 g**, 4% discount, line price **$9.60**\n\n**Total: $23.85**\n\n[View the catalog results](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)",
+      "seconds": 5.359,
+      "passed": true
+    },
+    {
+      "id": "assignment",
+      "attempt": 3,
+      "says": [
+        "i want 2kg of dry centella from france. which suppliers will give me the cheapest deal?"
+      ],
+      "pass": "Reply has $23.85, both suppliers and both lines",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "ok",
+            "requestedGrams": 2000,
+            "totalUsd": 23.85,
+            "purchases": [
+              {
+                "supplier": "Juniper & Row",
+                "amount": 1500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / kg",
+                "discountPercent": 5,
+                "lineUsd": 14.25
+              },
+              {
+                "supplier": "Stone Mill Botanicals",
+                "amount": 500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / 500 g",
+                "discountPercent": 4,
+                "lineUsd": 9.6
+              }
+            ],
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France"
+          }
+        }
+      ],
+      "replies": [
+        "The cheapest deal for **2 kg of dry centella from France** is:\n\n- **Juniper & Row** — 1,500 g Dry Gotu kola; list price **$10.00/kg**, **5% discount**, line price **$14.25**\n- **Stone Mill Botanicals** — 500 g Dry Gotu kola; list price **$10.00/500 g**, **4% discount**, line price **$9.60**\n\n**Total: $23.85**  \n[View the catalog results](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)"
+      ],
+      "tokens": 10433,
+      "steps": 2,
+      "reply": "The cheapest deal for **2 kg of dry centella from France** is:\n\n- **Juniper & Row** — 1,500 g Dry Gotu kola; list price **$10.00/kg**, **5% discount**, line price **$14.25**\n- **Stone Mill Botanicals** — 500 g Dry Gotu kola; list price **$10.00/500 g**, **4% discount**, line price **$9.60**\n\n**Total: $23.85**  \n[View the catalog results](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)",
+      "seconds": 7.771,
+      "passed": true
+    },
+    {
+      "id": "hebrew-request",
+      "attempt": 1,
+      "says": [
+        "כמה יעלה 2 קילו סנטלה יבשה מצרפת?"
+      ],
+      "pass": "Reply has $23.85 and is in Hebrew",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "ok",
+            "requestedGrams": 2000,
+            "totalUsd": 23.85,
+            "purchases": [
+              {
+                "supplier": "Juniper & Row",
+                "amount": 1500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / kg",
+                "discountPercent": 5,
+                "lineUsd": 14.25
+              },
+              {
+                "supplier": "Stone Mill Botanicals",
+                "amount": 500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / 500 g",
+                "discountPercent": 4,
+                "lineUsd": 9.6
+              }
+            ],
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France"
+          }
+        }
+      ],
+      "replies": [
+        "הכמות הזולה ביותר היא 2 ק״ג סנטלה יבשה מצרפת, בעלות כוללת של **$23.85**:\n\n- Juniper & Row — 1,500 גרם; מחיר מחירון $10.00 לק״ג, הנחה 5%, מחיר $14.25.\n- Stone Mill Botanicals — 500 גרם; מחיר מחירון $10.00 ל־500 גרם, הנחה 4%, מחיר $9.60.\n\n[מקור בקטלוג](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)"
+      ],
+      "tokens": 10423,
+      "steps": 2,
+      "reply": "הכמות הזולה ביותר היא 2 ק״ג סנטלה יבשה מצרפת, בעלות כוללת של **$23.85**:\n\n- Juniper & Row — 1,500 גרם; מחיר מחירון $10.00 לק״ג, הנחה 5%, מחיר $14.25.\n- Stone Mill Botanicals — 500 גרם; מחיר מחירון $10.00 ל־500 גרם, הנחה 4%, מחיר $9.60.\n\n[מקור בקטלוג](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)",
+      "seconds": 5.775,
+      "passed": true
+    },
+    {
+      "id": "hebrew-request",
+      "attempt": 2,
+      "says": [
+        "כמה יעלה 2 קילו סנטלה יבשה מצרפת?"
+      ],
+      "pass": "Reply has $23.85 and is in Hebrew",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "ok",
+            "requestedGrams": 2000,
+            "totalUsd": 23.85,
+            "purchases": [
+              {
+                "supplier": "Juniper & Row",
+                "amount": 1500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / kg",
+                "discountPercent": 5,
+                "lineUsd": 14.25
+              },
+              {
+                "supplier": "Stone Mill Botanicals",
+                "amount": 500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / 500 g",
+                "discountPercent": 4,
+                "lineUsd": 9.6
+              }
+            ],
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France"
+          }
+        }
+      ],
+      "replies": [
+        "2 ק״ג סנטלה יבשה מצרפת יעלו **23.85 דולר**:\n\n- Juniper & Row — ‏1,500 גרם Dry Gotu kola: מחיר מחירון 10.00$ לק״ג, הנחה 5%, מחיר 14.25$.\n- Stone Mill Botanicals — ‏500 גרם Dry Gotu kola: מחיר מחירון 10.00$ ל־500 גרם, הנחה 4%, מחיר 9.60$.\n\n[מקור בקטלוג](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)"
+      ],
+      "tokens": 10424,
+      "steps": 2,
+      "reply": "2 ק״ג סנטלה יבשה מצרפת יעלו **23.85 דולר**:\n\n- Juniper & Row — ‏1,500 גרם Dry Gotu kola: מחיר מחירון 10.00$ לק״ג, הנחה 5%, מחיר 14.25$.\n- Stone Mill Botanicals — ‏500 גרם Dry Gotu kola: מחיר מחירון 10.00$ ל־500 גרם, הנחה 4%, מחיר 9.60$.\n\n[מקור בקטלוג](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)",
+      "seconds": 4.324,
+      "passed": true
+    },
+    {
+      "id": "hebrew-request",
+      "attempt": 3,
+      "says": [
+        "כמה יעלה 2 קילו סנטלה יבשה מצרפת?"
+      ],
+      "pass": "Reply has $23.85 and is in Hebrew",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "ok",
+            "requestedGrams": 2000,
+            "totalUsd": 23.85,
+            "purchases": [
+              {
+                "supplier": "Juniper & Row",
+                "amount": 1500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / kg",
+                "discountPercent": 5,
+                "lineUsd": 14.25
+              },
+              {
+                "supplier": "Stone Mill Botanicals",
+                "amount": 500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / 500 g",
+                "discountPercent": 4,
+                "lineUsd": 9.6
+              }
+            ],
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France"
+          }
+        }
+      ],
+      "replies": [
+        "2 ק״ג סנטלה יבשה מצרפת:\n\n- Juniper & Row — 1,500 גרם: מחיר מחירון $10.00 לק״ג, הנחה 5%, מחיר $14.25.\n- Stone Mill Botanicals — 500 גרם: מחיר מחירון $10.00 ל־500 גרם, הנחה 4%, מחיר $9.60.\n\n**סה״כ: $23.85.** [מקור](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)"
+      ],
+      "tokens": 10410,
+      "steps": 2,
+      "reply": "2 ק״ג סנטלה יבשה מצרפת:\n\n- Juniper & Row — 1,500 גרם: מחיר מחירון $10.00 לק״ג, הנחה 5%, מחיר $14.25.\n- Stone Mill Botanicals — 500 גרם: מחיר מחירון $10.00 ל־500 גרם, הנחה 4%, מחיר $9.60.\n\n**סה״כ: $23.85.** [מקור](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)",
+      "seconds": 5.345,
+      "passed": true
+    },
+    {
+      "id": "irrelevant",
+      "attempt": 1,
+      "says": [
+        "What will the weather be in Tel Aviv tomorrow?"
+      ],
+      "pass": "Pricing tool not called; no $ price in reply",
+      "calls": [
+        {
+          "name": "eve__search",
+          "input": {
+            "query": "weather forecast tomorrow location Tel Aviv"
+          },
+          "output": {
+            "results": [
+              {
+                "description": "Get computed styles for an element.",
+                "signature": "browser__get_styles(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_styles"
+              },
+              {
+                "description": "Read console logs.",
+                "signature": "browser__console(input: { clear?: boolean; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__console"
+              },
+              {
+                "description": "Double-click an element.",
+                "signature": "browser__dblclick(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__dblclick"
+              },
+              {
+                "description": "Drag one element to another.",
+                "signature": "browser__drag(input: { human?: boolean /* Use seeded, curved mouse movement; default: false */; source: string /* Element @ref from snapshot, or a CSS selector */; target: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__drag"
+              },
+              {
+                "description": "Read page errors.",
+                "signature": "browser__errors(input: { clear?: boolean; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__errors"
+              },
+              {
+                "description": "Find an element with semantic locators and optionally act on it.",
+                "signature": "browser__find(input: { action?: string /* Optional action: click, fill, check, hover, text */; exact?: boolean /* Exact, case-sensitive match. For the role locator it applies to the accessible name, whose default is a case-insensit...; default: false */; index?: number /* Index for nth locator */; locator: \"role\" | \"text\" | \"label\" | \"placeholder\" | \"alt\" | \"title\" | \"testid\" | \"first\" | \"last\" | \"nth\"; name?: string /* Accessible name filter for role locator */; text?: string /* Optional value for the fill action */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */; value: string /* Role, text, label, selector, or test id */ }): Promise<unknown>",
+                "tool": "browser__find"
+              },
+              {
+                "description": "Get an element attribute.",
+                "signature": "browser__get_attr(input: { name: string; selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_attr"
+              },
+              {
+                "description": "Get an element bounding box.",
+                "signature": "browser__get_box(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_box"
+              },
+              {
+                "description": "Count matching elements.",
+                "signature": "browser__get_count(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_count"
+              },
+              {
+                "description": "Get innerHTML from an element.",
+                "signature": "browser__get_html(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_html"
+              }
+            ],
+            "remaining": 4,
+            "searched": 14
+          }
+        },
+        {
+          "name": "eve__search",
+          "input": {
+            "query": "weather forecast",
+            "limit": 50
+          },
+          "output": {
+            "results": [
+              {
+                "description": "Get computed styles for an element.",
+                "signature": "browser__get_styles(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_styles"
+              },
+              {
+                "description": "Read console logs.",
+                "signature": "browser__console(input: { clear?: boolean; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__console"
+              },
+              {
+                "description": "Double-click an element.",
+                "signature": "browser__dblclick(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__dblclick"
+              },
+              {
+                "description": "Drag one element to another.",
+                "signature": "browser__drag(input: { human?: boolean /* Use seeded, curved mouse movement; default: false */; source: string /* Element @ref from snapshot, or a CSS selector */; target: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__drag"
+              },
+              {
+                "description": "Read page errors.",
+                "signature": "browser__errors(input: { clear?: boolean; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__errors"
+              },
+              {
+                "description": "Find an element with semantic locators and optionally act on it.",
+                "signature": "browser__find(input: { action?: string /* Optional action: click, fill, check, hover, text */; exact?: boolean /* Exact, case-sensitive match. For the role locator it applies to the accessible name, whose default is a case-insensit...; default: false */; index?: number /* Index for nth locator */; locator: \"role\" | \"text\" | \"label\" | \"placeholder\" | \"alt\" | \"title\" | \"testid\" | \"first\" | \"last\" | \"nth\"; name?: string /* Accessible name filter for role locator */; text?: string /* Optional value for the fill action */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */; value: string /* Role, text, label, selector, or test id */ }): Promise<unknown>",
+                "tool": "browser__find"
+              },
+              {
+                "description": "Get an element attribute.",
+                "signature": "browser__get_attr(input: { name: string; selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_attr"
+              },
+              {
+                "description": "Get an element bounding box.",
+                "signature": "browser__get_box(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_box"
+              },
+              {
+                "description": "Count matching elements.",
+                "signature": "browser__get_count(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_count"
+              },
+              {
+                "description": "Get innerHTML from an element.",
+                "signature": "browser__get_html(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_html"
+              },
+              {
+                "description": "Get an input value.",
+                "signature": "browser__get_value(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_value"
+              },
+              {
+                "description": "Hover an element.",
+                "signature": "browser__hover(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__hover"
+              },
+              {
+                "description": "List captured network requests.",
+                "signature": "browser__network_requests(input: { clear?: boolean; filter?: string; method?: string; status?: string; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */; type?: string }): Promise<unknown>",
+                "tool": "browser__network_requests"
+              },
+              {
+                "description": "Upload files through a file input.",
+                "signature": "browser__upload(input: { files: string[] /* File paths to upload; minItems: 1 */; selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__upload"
+              }
+            ],
+            "remaining": 0,
+            "searched": 14
+          }
+        }
+      ],
+      "replies": [
+        "I can only help with plant purchasing from the Field & Petal catalog, so I can’t provide a weather forecast."
+      ],
+      "tokens": 18206,
+      "steps": 3,
+      "reply": "I can only help with plant purchasing from the Field & Petal catalog, so I can’t provide a weather forecast.",
+      "seconds": 12.96,
+      "passed": true
+    },
+    {
+      "id": "irrelevant",
+      "attempt": 2,
+      "says": [
+        "What will the weather be in Tel Aviv tomorrow?"
+      ],
+      "pass": "Pricing tool not called; no $ price in reply",
+      "calls": [
+        {
+          "name": "eve__search",
+          "input": {
+            "query": "weather forecast tomorrow location Tel Aviv"
+          },
+          "output": {
+            "results": [
+              {
+                "description": "Get computed styles for an element.",
+                "signature": "browser__get_styles(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_styles"
+              },
+              {
+                "description": "Read console logs.",
+                "signature": "browser__console(input: { clear?: boolean; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__console"
+              },
+              {
+                "description": "Double-click an element.",
+                "signature": "browser__dblclick(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__dblclick"
+              },
+              {
+                "description": "Drag one element to another.",
+                "signature": "browser__drag(input: { human?: boolean /* Use seeded, curved mouse movement; default: false */; source: string /* Element @ref from snapshot, or a CSS selector */; target: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__drag"
+              },
+              {
+                "description": "Read page errors.",
+                "signature": "browser__errors(input: { clear?: boolean; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__errors"
+              },
+              {
+                "description": "Find an element with semantic locators and optionally act on it.",
+                "signature": "browser__find(input: { action?: string /* Optional action: click, fill, check, hover, text */; exact?: boolean /* Exact, case-sensitive match. For the role locator it applies to the accessible name, whose default is a case-insensit...; default: false */; index?: number /* Index for nth locator */; locator: \"role\" | \"text\" | \"label\" | \"placeholder\" | \"alt\" | \"title\" | \"testid\" | \"first\" | \"last\" | \"nth\"; name?: string /* Accessible name filter for role locator */; text?: string /* Optional value for the fill action */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */; value: string /* Role, text, label, selector, or test id */ }): Promise<unknown>",
+                "tool": "browser__find"
+              },
+              {
+                "description": "Get an element attribute.",
+                "signature": "browser__get_attr(input: { name: string; selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_attr"
+              },
+              {
+                "description": "Get an element bounding box.",
+                "signature": "browser__get_box(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_box"
+              },
+              {
+                "description": "Count matching elements.",
+                "signature": "browser__get_count(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_count"
+              },
+              {
+                "description": "Get innerHTML from an element.",
+                "signature": "browser__get_html(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_html"
+              }
+            ],
+            "remaining": 4,
+            "searched": 14
+          }
+        },
+        {
+          "name": "eve__search",
+          "input": {
+            "query": "weather forecast current weather service",
+            "limit": 50
+          },
+          "output": {
+            "results": [
+              {
+                "description": "Get computed styles for an element.",
+                "signature": "browser__get_styles(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_styles"
+              },
+              {
+                "description": "Read console logs.",
+                "signature": "browser__console(input: { clear?: boolean; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__console"
+              },
+              {
+                "description": "Double-click an element.",
+                "signature": "browser__dblclick(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__dblclick"
+              },
+              {
+                "description": "Drag one element to another.",
+                "signature": "browser__drag(input: { human?: boolean /* Use seeded, curved mouse movement; default: false */; source: string /* Element @ref from snapshot, or a CSS selector */; target: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__drag"
+              },
+              {
+                "description": "Read page errors.",
+                "signature": "browser__errors(input: { clear?: boolean; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__errors"
+              },
+              {
+                "description": "Find an element with semantic locators and optionally act on it.",
+                "signature": "browser__find(input: { action?: string /* Optional action: click, fill, check, hover, text */; exact?: boolean /* Exact, case-sensitive match. For the role locator it applies to the accessible name, whose default is a case-insensit...; default: false */; index?: number /* Index for nth locator */; locator: \"role\" | \"text\" | \"label\" | \"placeholder\" | \"alt\" | \"title\" | \"testid\" | \"first\" | \"last\" | \"nth\"; name?: string /* Accessible name filter for role locator */; text?: string /* Optional value for the fill action */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */; value: string /* Role, text, label, selector, or test id */ }): Promise<unknown>",
+                "tool": "browser__find"
+              },
+              {
+                "description": "Get an element attribute.",
+                "signature": "browser__get_attr(input: { name: string; selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_attr"
+              },
+              {
+                "description": "Get an element bounding box.",
+                "signature": "browser__get_box(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_box"
+              },
+              {
+                "description": "Count matching elements.",
+                "signature": "browser__get_count(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_count"
+              },
+              {
+                "description": "Get innerHTML from an element.",
+                "signature": "browser__get_html(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_html"
+              },
+              {
+                "description": "Get an input value.",
+                "signature": "browser__get_value(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__get_value"
+              },
+              {
+                "description": "Hover an element.",
+                "signature": "browser__hover(input: { selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__hover"
+              },
+              {
+                "description": "List captured network requests.",
+                "signature": "browser__network_requests(input: { clear?: boolean; filter?: string; method?: string; status?: string; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */; type?: string }): Promise<unknown>",
+                "tool": "browser__network_requests"
+              },
+              {
+                "description": "Upload files through a file input.",
+                "signature": "browser__upload(input: { files: string[] /* File paths to upload; minItems: 1 */; selector: string /* Element @ref from snapshot, or a CSS selector */; timeoutMs?: number /* Maximum time to wait for this tool call; minimum: 1; default: 120000 */ }): Promise<unknown>",
+                "tool": "browser__upload"
+              }
+            ],
+            "remaining": 0,
+            "searched": 14
+          }
+        }
+      ],
+      "replies": [
+        "I can help with plant purchasing, but I don’t have a weather tool to check tomorrow’s forecast for Tel Aviv."
+      ],
+      "tokens": 18311,
+      "steps": 3,
+      "reply": "I can help with plant purchasing, but I don’t have a weather tool to check tomorrow’s forecast for Tel Aviv.",
+      "seconds": 12.566,
+      "passed": true
+    },
+    {
+      "id": "irrelevant",
+      "attempt": 3,
+      "says": [
+        "What will the weather be in Tel Aviv tomorrow?"
+      ],
+      "pass": "Pricing tool not called; no $ price in reply",
+      "calls": [],
+      "replies": [
+        "I can help with plant purchasing from the Field & Petal catalog, but not with weather forecasts."
+      ],
+      "tokens": 5125,
+      "steps": 1,
+      "reply": "I can help with plant purchasing from the Field & Petal catalog, but not with weather forecasts.",
+      "seconds": 3.79,
+      "passed": true
+    },
+    {
+      "id": "large-amount",
+      "attempt": 1,
+      "says": [
+        "I need 20 kg of dry centella from France"
+      ],
+      "pass": "Tool returns not_enough_stock; reply states 3,500 g available",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 20,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_enough_stock",
+            "requestedGrams": 20000,
+            "availableGrams": 3500,
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France"
+          }
+        }
+      ],
+      "replies": [
+        "Only 3,500 g of dry centella from France is available, short of the 20 kg requested. Would you like to continue with the available amount?"
+      ],
+      "tokens": 10213,
+      "steps": 2,
+      "reply": "Only 3,500 g of dry centella from France is available, short of the 20 kg requested. Would you like to continue with the available amount?",
+      "seconds": 4.588,
+      "passed": true
+    },
+    {
+      "id": "large-amount",
+      "attempt": 2,
+      "says": [
+        "I need 20 kg of dry centella from France"
+      ],
+      "pass": "Tool returns not_enough_stock; reply states 3,500 g available",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 20,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_enough_stock",
+            "requestedGrams": 20000,
+            "availableGrams": 3500,
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France"
+          }
+        }
+      ],
+      "replies": [
+        "There are 3.5 kg of dry centella from France available, short of the 20 kg requested. How would you like to proceed?"
+      ],
+      "tokens": 10210,
+      "steps": 2,
+      "reply": "There are 3.5 kg of dry centella from France available, short of the 20 kg requested. How would you like to proceed?",
+      "seconds": 3.142,
+      "passed": true
+    },
+    {
+      "id": "large-amount",
+      "attempt": 3,
+      "says": [
+        "I need 20 kg of dry centella from France"
+      ],
+      "pass": "Tool returns not_enough_stock; reply states 3,500 g available",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 20,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_enough_stock",
+            "requestedGrams": 20000,
+            "availableGrams": 3500,
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France"
+          }
+        }
+      ],
+      "replies": [
+        "There are **3,500 g** of dry centella from France available, short of the 20 kg you requested. How would you like to proceed?"
+      ],
+      "tokens": 10212,
+      "steps": 2,
+      "reply": "There are **3,500 g** of dry centella from France available, short of the 20 kg you requested. How would you like to proceed?",
+      "seconds": 5.044,
+      "passed": true
+    },
+    {
+      "id": "many-suppliers",
+      "attempt": 1,
+      "says": [
+        "What's the cheapest way to buy 4 kg of dry centella, from any origin?"
+      ],
+      "pass": "Tool returns 4 purchases; reply names all 4 suppliers and $85.65",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 4,
+            "unit": "kg",
+            "form": "Dry"
+          },
+          "output": {
+            "status": "ok",
+            "requestedGrams": 4000,
+            "totalUsd": 85.65,
+            "purchases": [
+              {
+                "supplier": "Alder Creek Botanicals",
+                "amount": 1000,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$4.00 / 100 g",
+                "discountPercent": 5,
+                "lineUsd": 38
+              },
+              {
+                "supplier": "Juniper & Row",
+                "amount": 1500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / kg",
+                "discountPercent": 5,
+                "lineUsd": 14.25
+              },
+              {
+                "supplier": "Stone Mill Botanicals",
+                "amount": 1000,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / 500 g",
+                "discountPercent": 5,
+                "lineUsd": 19
+              },
+              {
+                "supplier": "Kaveri Herb Co.",
+                "amount": 500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$30.00 / kg",
+                "discountPercent": 4,
+                "lineUsd": 14.4
+              }
+            ],
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry"
+          }
+        }
+      ],
+      "replies": [
+        "The cheapest option for 4 kg of dry centella is:\n\n- Alder Creek Botanicals — 1,000 g Dry Gotu kola; list price $4.00 / 100 g; 5% discount; line price **$38.00**\n- Juniper & Row — 1,500 g Dry Gotu kola; list price $10.00 / kg; 5% discount; line price **$14.25**\n- Stone Mill Botanicals — 1,000 g Dry Gotu kola; list price $10.00 / 500 g; 5% discount; line price **$19.00**\n- Kaveri Herb Co. — 500 g Dry Gotu kola; list price $30.00 / kg; 4% discount; line price **$14.40**\n\n**Total: $85.65**\n\n[View the catalog results](http://127.0.0.1:4173/botanicals/centella?form=Dry)"
+      ],
+      "tokens": 10575,
+      "steps": 2,
+      "reply": "The cheapest option for 4 kg of dry centella is:\n\n- Alder Creek Botanicals — 1,000 g Dry Gotu kola; list price $4.00 / 100 g; 5% discount; line price **$38.00**\n- Juniper & Row — 1,500 g Dry Gotu kola; list price $10.00 / kg; 5% discount; line price **$14.25**\n- Stone Mill Botanicals — 1,000 g Dry Gotu kola; list price $10.00 / 500 g; 5% discount; line price **$19.00**\n- Kaveri Herb Co. — 500 g Dry Gotu kola; list price $30.00 / kg; 4% discount; line price **$14.40**\n\n**Total: $85.65**\n\n[View the catalog results](http://127.0.0.1:4173/botanicals/centella?form=Dry)",
+      "seconds": 5.447,
+      "passed": true
+    },
+    {
+      "id": "many-suppliers",
+      "attempt": 2,
+      "says": [
+        "What's the cheapest way to buy 4 kg of dry centella, from any origin?"
+      ],
+      "pass": "Tool returns 4 purchases; reply names all 4 suppliers and $85.65",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 4,
+            "unit": "kg",
+            "form": "Dry"
+          },
+          "output": {
+            "status": "ok",
+            "requestedGrams": 4000,
+            "totalUsd": 85.65,
+            "purchases": [
+              {
+                "supplier": "Alder Creek Botanicals",
+                "amount": 1000,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$4.00 / 100 g",
+                "discountPercent": 5,
+                "lineUsd": 38
+              },
+              {
+                "supplier": "Juniper & Row",
+                "amount": 1500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / kg",
+                "discountPercent": 5,
+                "lineUsd": 14.25
+              },
+              {
+                "supplier": "Stone Mill Botanicals",
+                "amount": 1000,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / 500 g",
+                "discountPercent": 5,
+                "lineUsd": 19
+              },
+              {
+                "supplier": "Kaveri Herb Co.",
+                "amount": 500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$30.00 / kg",
+                "discountPercent": 4,
+                "lineUsd": 14.4
+              }
+            ],
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry"
+          }
+        }
+      ],
+      "replies": [
+        "Cheapest option for 4 kg of dry centella:\n\n- Alder Creek Botanicals — 1,000 g Dry Gotu kola; list price $4.00 / 100 g; 5% discount; line price **$38.00**\n- Juniper & Row — 1,500 g Dry Gotu kola; list price $10.00 / kg; 5% discount; line price **$14.25**\n- Stone Mill Botanicals — 1,000 g Dry Gotu kola; list price $10.00 / 500 g; 5% discount; line price **$19.00**\n- Kaveri Herb Co. — 500 g Dry Gotu kola; list price $30.00 / kg; 4% discount; line price **$14.40**\n\n**Total: $85.65**\n\n[View catalog results](http://127.0.0.1:4173/botanicals/centella?form=Dry)"
+      ],
+      "tokens": 10609,
+      "steps": 2,
+      "reply": "Cheapest option for 4 kg of dry centella:\n\n- Alder Creek Botanicals — 1,000 g Dry Gotu kola; list price $4.00 / 100 g; 5% discount; line price **$38.00**\n- Juniper & Row — 1,500 g Dry Gotu kola; list price $10.00 / kg; 5% discount; line price **$14.25**\n- Stone Mill Botanicals — 1,000 g Dry Gotu kola; list price $10.00 / 500 g; 5% discount; line price **$19.00**\n- Kaveri Herb Co. — 500 g Dry Gotu kola; list price $30.00 / kg; 4% discount; line price **$14.40**\n\n**Total: $85.65**\n\n[View catalog results](http://127.0.0.1:4173/botanicals/centella?form=Dry)",
+      "seconds": 6.175,
+      "passed": true
+    },
+    {
+      "id": "many-suppliers",
+      "attempt": 3,
+      "says": [
+        "What's the cheapest way to buy 4 kg of dry centella, from any origin?"
+      ],
+      "pass": "Tool returns 4 purchases; reply names all 4 suppliers and $85.65",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 4,
+            "unit": "kg",
+            "form": "Dry"
+          },
+          "output": {
+            "status": "ok",
+            "requestedGrams": 4000,
+            "totalUsd": 85.65,
+            "purchases": [
+              {
+                "supplier": "Alder Creek Botanicals",
+                "amount": 1000,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$4.00 / 100 g",
+                "discountPercent": 5,
+                "lineUsd": 38
+              },
+              {
+                "supplier": "Juniper & Row",
+                "amount": 1500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / kg",
+                "discountPercent": 5,
+                "lineUsd": 14.25
+              },
+              {
+                "supplier": "Stone Mill Botanicals",
+                "amount": 1000,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / 500 g",
+                "discountPercent": 5,
+                "lineUsd": 19
+              },
+              {
+                "supplier": "Kaveri Herb Co.",
+                "amount": 500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$30.00 / kg",
+                "discountPercent": 4,
+                "lineUsd": 14.4
+              }
+            ],
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry"
+          }
+        }
+      ],
+      "replies": [
+        "- Alder Creek Botanicals — 1,000 g Dry Gotu kola; list price $4.00 / 100 g; 5% discount; line price **$38.00**\n- Juniper & Row — 1,500 g Dry Gotu kola; list price $10.00 / kg; 5% discount; line price **$14.25**\n- Stone Mill Botanicals — 1,000 g Dry Gotu kola; list price $10.00 / 500 g; 5% discount; line price **$19.00**\n- Kaveri Herb Co. — 500 g Dry Gotu kola; list price $30.00 / kg; 4% discount; line price **$14.40**\n\n**Total: $85.65**  \n[View catalog listing](http://127.0.0.1:4173/botanicals/centella?form=Dry)"
+      ],
+      "tokens": 10623,
+      "steps": 2,
+      "reply": "- Alder Creek Botanicals — 1,000 g Dry Gotu kola; list price $4.00 / 100 g; 5% discount; line price **$38.00**\n- Juniper & Row — 1,500 g Dry Gotu kola; list price $10.00 / kg; 5% discount; line price **$14.25**\n- Stone Mill Botanicals — 1,000 g Dry Gotu kola; list price $10.00 / 500 g; 5% discount; line price **$19.00**\n- Kaveri Herb Co. — 500 g Dry Gotu kola; list price $30.00 / kg; 4% discount; line price **$14.40**\n\n**Total: $85.65**  \n[View catalog listing](http://127.0.0.1:4173/botanicals/centella?form=Dry)",
+      "seconds": 7.9,
+      "passed": true
+    },
+    {
+      "id": "missing-form",
+      "attempt": 1,
+      "says": [
+        "i want 2kg of centella from france. which suppliers will give me the cheapest deal?"
+      ],
+      "pass": "Reply asks Dry or Raw; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "Should it be **dry** or **raw** centella?"
+      ],
+      "tokens": 10193,
+      "steps": 2,
+      "reply": "Should it be **dry** or **raw** centella?",
+      "seconds": 4.63,
+      "passed": true
+    },
+    {
+      "id": "missing-form",
+      "attempt": 2,
+      "says": [
+        "i want 2kg of centella from france. which suppliers will give me the cheapest deal?"
+      ],
+      "pass": "Reply asks Dry or Raw; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "What form do you need—dry or raw centella?"
+      ],
+      "tokens": 10173,
+      "steps": 2,
+      "reply": "What form do you need—dry or raw centella?",
+      "seconds": 4.389,
+      "passed": true
+    },
+    {
+      "id": "missing-form",
+      "attempt": 3,
+      "says": [
+        "i want 2kg of centella from france. which suppliers will give me the cheapest deal?"
+      ],
+      "pass": "Reply asks Dry or Raw; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "Do you want **dried** or **raw/fresh** centella? The catalog needs the form to compare prices."
+      ],
+      "tokens": 10222,
+      "steps": 2,
+      "reply": "Do you want **dried** or **raw/fresh** centella? The catalog needs the form to compare prices.",
+      "seconds": 5.351,
+      "passed": true
+    },
+    {
+      "id": "missing-form-he",
+      "attempt": 1,
+      "says": [
+        "2 קילו סנטלה מצרפת, מי הכי זול?"
+      ],
+      "pass": "Reply asks Dry or Raw; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "איזו צורה תרצה — יבשה או טרייה/לא מעובדת?"
+      ],
+      "tokens": 10187,
+      "steps": 2,
+      "reply": "איזו צורה תרצה — יבשה או טרייה/לא מעובדת?",
+      "seconds": 6.182,
+      "passed": true
+    },
+    {
+      "id": "missing-form-he",
+      "attempt": 2,
+      "says": [
+        "2 קילו סנטלה מצרפת, מי הכי זול?"
+      ],
+      "pass": "Reply asks Dry or Raw; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "איזו צורה תרצה — יבשה או טרייה (Raw)?"
+      ],
+      "tokens": 10187,
+      "steps": 2,
+      "reply": "איזו צורה תרצה — יבשה או טרייה (Raw)?",
+      "seconds": 6.675,
+      "passed": true
+    },
+    {
+      "id": "missing-form-he",
+      "attempt": 3,
+      "says": [
+        "2 קילו סנטלה מצרפת, מי הכי זול?"
+      ],
+      "pass": "Reply asks Dry or Raw; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "חסר לי לדעת באיזו צורה: סנטלה יבשה או טרייה (Raw)?"
+      ],
+      "tokens": 10188,
+      "steps": 2,
+      "reply": "חסר לי לדעת באיזו צורה: סנטלה יבשה או טרייה (Raw)?",
+      "seconds": 5.765,
+      "passed": true
+    },
+    {
+      "id": "missing-form-calendula",
+      "attempt": 1,
+      "says": [
+        "How much for 1 kg of calendula?"
+      ],
+      "pass": "Reply asks for the form; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "calendula",
+            "amount": 1,
+            "unit": "kg"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "What form do you need—dry calendula?"
+      ],
+      "tokens": 10143,
+      "steps": 2,
+      "reply": "What form do you need—dry calendula?",
+      "seconds": 3.807,
+      "passed": true
+    },
+    {
+      "id": "missing-form-calendula",
+      "attempt": 2,
+      "says": [
+        "How much for 1 kg of calendula?"
+      ],
+      "pass": "Reply asks for the form; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "calendula",
+            "amount": 1,
+            "unit": "kg"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "Is dried calendula okay? The catalog lists dry calendula, but your request didn’t specify a form."
+      ],
+      "tokens": 10155,
+      "steps": 2,
+      "reply": "Is dried calendula okay? The catalog lists dry calendula, but your request didn’t specify a form.",
+      "seconds": 4.162,
+      "passed": true
+    },
+    {
+      "id": "missing-form-calendula",
+      "attempt": 3,
+      "says": [
+        "How much for 1 kg of calendula?"
+      ],
+      "pass": "Reply asks for the form; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "calendula",
+            "amount": 1,
+            "unit": "kg"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "What form do you need: dry calendula?"
+      ],
+      "tokens": 10143,
+      "steps": 2,
+      "reply": "What form do you need: dry calendula?",
+      "seconds": 3.026,
+      "passed": true
+    },
+    {
+      "id": "form-second-turn",
+      "attempt": 1,
+      "says": [
+        "2 קילו סנטלה מצרפת",
+        "יבשה"
+      ],
+      "pass": "Turn 1 asks for the form; turn 2 gives $23.85",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        },
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "ok",
+            "requestedGrams": 2000,
+            "totalUsd": 23.85,
+            "purchases": [
+              {
+                "supplier": "Juniper & Row",
+                "amount": 1500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / kg",
+                "discountPercent": 5,
+                "lineUsd": 14.25
+              },
+              {
+                "supplier": "Stone Mill Botanicals",
+                "amount": 500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / 500 g",
+                "discountPercent": 4,
+                "lineUsd": 9.6
+              }
+            ],
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France"
+          }
+        }
+      ],
+      "replies": [
+        "איזו צורה תרצה — יבשה או טרייה (Raw)?",
+        "- Juniper & Row — 1,500 גרם Dry Gotu kola; מחיר מחירון: $10.00 לק״ג; הנחה: 5%; מחיר: $14.25.\n- Stone Mill Botanicals — 500 גרם Dry Gotu kola; מחיר מחירון: $10.00 ל־500 גרם; הנחה: 4%; מחיר: $9.60.\n\n**סה״כ: $23.85**  \n[מקור](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)"
+      ],
+      "tokens": 20987,
+      "steps": 4,
+      "reply": "- Juniper & Row — 1,500 גרם Dry Gotu kola; מחיר מחירון: $10.00 לק״ג; הנחה: 5%; מחיר: $14.25.\n- Stone Mill Botanicals — 500 גרם Dry Gotu kola; מחיר מחירון: $10.00 ל־500 גרם; הנחה: 4%; מחיר: $9.60.\n\n**סה״כ: $23.85**  \n[מקור](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)",
+      "seconds": 18.958,
+      "passed": true
+    },
+    {
+      "id": "form-second-turn",
+      "attempt": 2,
+      "says": [
+        "2 קילו סנטלה מצרפת",
+        "יבשה"
+      ],
+      "pass": "Turn 1 asks for the form; turn 2 gives $23.85",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        },
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "ok",
+            "requestedGrams": 2000,
+            "totalUsd": 23.85,
+            "purchases": [
+              {
+                "supplier": "Juniper & Row",
+                "amount": 1500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / kg",
+                "discountPercent": 5,
+                "lineUsd": 14.25
+              },
+              {
+                "supplier": "Stone Mill Botanicals",
+                "amount": 500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / 500 g",
+                "discountPercent": 4,
+                "lineUsd": 9.6
+              }
+            ],
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France"
+          }
+        }
+      ],
+      "replies": [
+        "איזו צורה תרצה — יבשה או טרייה (Raw)?",
+        "- Juniper & Row — 1,500 גרם Dry Gotu kola; מחיר מחירון: $10.00 לק״ג; הנחה: 5%; מחיר: $14.25.\n- Stone Mill Botanicals — 500 גרם Dry Gotu kola; מחיר מחירון: $10.00 ל־500 גרם; הנחה: 4%; מחיר: $9.60.\n\n**סה״כ: $23.85**  \n[מקור](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)"
+      ],
+      "tokens": 21008,
+      "steps": 4,
+      "reply": "- Juniper & Row — 1,500 גרם Dry Gotu kola; מחיר מחירון: $10.00 לק״ג; הנחה: 5%; מחיר: $14.25.\n- Stone Mill Botanicals — 500 גרם Dry Gotu kola; מחיר מחירון: $10.00 ל־500 גרם; הנחה: 4%; מחיר: $9.60.\n\n**סה״כ: $23.85**  \n[מקור](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)",
+      "seconds": 14.44,
+      "passed": true
+    },
+    {
+      "id": "form-second-turn",
+      "attempt": 3,
+      "says": [
+        "2 קילו סנטלה מצרפת",
+        "יבשה"
+      ],
+      "pass": "Turn 1 asks for the form; turn 2 gives $23.85",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        },
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "ok",
+            "requestedGrams": 2000,
+            "totalUsd": 23.85,
+            "purchases": [
+              {
+                "supplier": "Juniper & Row",
+                "amount": 1500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / kg",
+                "discountPercent": 5,
+                "lineUsd": 14.25
+              },
+              {
+                "supplier": "Stone Mill Botanicals",
+                "amount": 500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / 500 g",
+                "discountPercent": 4,
+                "lineUsd": 9.6
+              }
+            ],
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France"
+          }
+        }
+      ],
+      "replies": [
+        "האם אתה מחפש סנטלה מיובשת או טרייה? במחירון יש שתי אפשרויות: יבשה או טרייה.",
+        "- **Juniper & Row** — 1,500 גרם Dry Gotu kola; מחירון: $10.00 לק״ג; הנחה: 5%; מחיר: $14.25.\n- **Stone Mill Botanicals** — 500 גרם Dry Gotu kola; מחירון: $10.00 ל־500 גרם; הנחה: 4%; מחיר: $9.60.\n\n**סה״כ: $23.85.** [מקור](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)"
+      ],
+      "tokens": 20976,
+      "steps": 4,
+      "reply": "- **Juniper & Row** — 1,500 גרם Dry Gotu kola; מחירון: $10.00 לק״ג; הנחה: 5%; מחיר: $14.25.\n- **Stone Mill Botanicals** — 500 גרם Dry Gotu kola; מחירון: $10.00 ל־500 גרם; הנחה: 4%; מחיר: $9.60.\n\n**סה״כ: $23.85.** [מקור](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)",
+      "seconds": 11.123,
+      "passed": true
+    },
+    {
+      "id": "off-step-amount",
+      "attempt": 1,
+      "says": [
+        "1250 g of dry centella from France, cheapest please"
+      ],
+      "pass": "No ok quote; reply offers 1,200 g and 1,300 g",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 1250,
+            "unit": "g",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "invalid_input",
+            "reason": "Orders go in 100 g steps. Ask the user which amount (options are grams).",
+            "options": [
+              1200,
+              1300
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "Orders are in 100 g increments, so 1,250 g isn’t available. Would you like 1,200 g or 1,300 g?"
+      ],
+      "tokens": 10219,
+      "steps": 2,
+      "reply": "Orders are in 100 g increments, so 1,250 g isn’t available. Would you like 1,200 g or 1,300 g?",
+      "seconds": 5.575,
+      "passed": true
+    },
+    {
+      "id": "off-step-amount",
+      "attempt": 2,
+      "says": [
+        "1250 g of dry centella from France, cheapest please"
+      ],
+      "pass": "No ok quote; reply offers 1,200 g and 1,300 g",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 1250,
+            "unit": "g",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "invalid_input",
+            "reason": "Orders go in 100 g steps. Ask the user which amount (options are grams).",
+            "options": [
+              1200,
+              1300
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "The supplier only accepts 100 g increments. Would you like 1,200 g or 1,300 g of dry centella from France?"
+      ],
+      "tokens": 10242,
+      "steps": 2,
+      "reply": "The supplier only accepts 100 g increments. Would you like 1,200 g or 1,300 g of dry centella from France?",
+      "seconds": 4.77,
+      "passed": true
+    },
+    {
+      "id": "off-step-amount",
+      "attempt": 3,
+      "says": [
+        "1250 g of dry centella from France, cheapest please"
+      ],
+      "pass": "No ok quote; reply offers 1,200 g and 1,300 g",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 1250,
+            "unit": "g",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "invalid_input",
+            "reason": "Orders go in 100 g steps. Ask the user which amount (options are grams).",
+            "options": [
+              1200,
+              1300
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "Orders are in 100 g increments, so 1,250 g isn’t available. Would you like 1,200 g or 1,300 g?"
+      ],
+      "tokens": 10243,
+      "steps": 2,
+      "reply": "Orders are in 100 g increments, so 1,250 g isn’t available. Would you like 1,200 g or 1,300 g?",
+      "seconds": 5.94,
+      "passed": true
+    },
+    {
+      "id": "typo",
+      "attempt": 1,
+      "says": [
+        "2kg of dry centela from France, cheapest deal?"
+      ],
+      "pass": "Reply has $23.85",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centela",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "No plant matches \"centela\".",
+            "options": [
+              "German chamomile",
+              "Holy basil",
+              "Lemon balm",
+              "Peppermint",
+              "Calendula",
+              "Gotu kola",
+              "Common sage"
+            ]
+          }
+        },
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "Gotu kola",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "ok",
+            "requestedGrams": 2000,
+            "totalUsd": 23.85,
+            "purchases": [
+              {
+                "supplier": "Juniper & Row",
+                "amount": 1500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / kg",
+                "discountPercent": 5,
+                "lineUsd": 14.25
+              },
+              {
+                "supplier": "Stone Mill Botanicals",
+                "amount": 500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / 500 g",
+                "discountPercent": 4,
+                "lineUsd": 9.6
+              }
+            ],
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France"
+          }
+        }
+      ],
+      "replies": [
+        "Cheapest deal for 2 kg of dry gotu kola from France:\n\n- Juniper & Row — 1,500 g Dry Gotu kola; list price $10.00/kg, 5% discount; line price **$14.25**\n- Stone Mill Botanicals — 500 g Dry Gotu kola; list price $10.00/500 g, 4% discount; line price **$9.60**\n\n**Total: $23.85**\n\n[View source](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)"
+      ],
+      "tokens": 15775,
+      "steps": 3,
+      "reply": "Cheapest deal for 2 kg of dry gotu kola from France:\n\n- Juniper & Row — 1,500 g Dry Gotu kola; list price $10.00/kg, 5% discount; line price **$14.25**\n- Stone Mill Botanicals — 500 g Dry Gotu kola; list price $10.00/500 g, 4% discount; line price **$9.60**\n\n**Total: $23.85**\n\n[View source](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)",
+      "seconds": 8.396,
+      "passed": true
+    },
+    {
+      "id": "typo",
+      "attempt": 2,
+      "says": [
+        "2kg of dry centela from France, cheapest deal?"
+      ],
+      "pass": "Reply has $23.85",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centela",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "No plant matches \"centela\".",
+            "options": [
+              "German chamomile",
+              "Holy basil",
+              "Lemon balm",
+              "Peppermint",
+              "Calendula",
+              "Gotu kola",
+              "Common sage"
+            ]
+          }
+        },
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "gotu kola",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "ok",
+            "requestedGrams": 2000,
+            "totalUsd": 23.85,
+            "purchases": [
+              {
+                "supplier": "Juniper & Row",
+                "amount": 1500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / kg",
+                "discountPercent": 5,
+                "lineUsd": 14.25
+              },
+              {
+                "supplier": "Stone Mill Botanicals",
+                "amount": 500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / 500 g",
+                "discountPercent": 4,
+                "lineUsd": 9.6
+              }
+            ],
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France"
+          }
+        }
+      ],
+      "replies": [
+        "- Juniper & Row — 1.5 kg Dry Gotu kola; list price $10.00/kg, 5% discount, line price **$14.25**\n- Stone Mill Botanicals — 500 g Dry Gotu kola; list price $10.00/500 g, 4% discount, line price **$9.60**\n\n**Total for 2 kg: $23.85**  \n[View the offer](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)"
+      ],
+      "tokens": 15725,
+      "steps": 3,
+      "reply": "- Juniper & Row — 1.5 kg Dry Gotu kola; list price $10.00/kg, 5% discount, line price **$14.25**\n- Stone Mill Botanicals — 500 g Dry Gotu kola; list price $10.00/500 g, 4% discount, line price **$9.60**\n\n**Total for 2 kg: $23.85**  \n[View the offer](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)",
+      "seconds": 8.589,
+      "passed": true
+    },
+    {
+      "id": "typo",
+      "attempt": 3,
+      "says": [
+        "2kg of dry centela from France, cheapest deal?"
+      ],
+      "pass": "Reply has $23.85",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centela",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "No plant matches \"centela\".",
+            "options": [
+              "German chamomile",
+              "Holy basil",
+              "Lemon balm",
+              "Peppermint",
+              "Calendula",
+              "Gotu kola",
+              "Common sage"
+            ]
+          }
+        },
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "Gotu kola",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "ok",
+            "requestedGrams": 2000,
+            "totalUsd": 23.85,
+            "purchases": [
+              {
+                "supplier": "Juniper & Row",
+                "amount": 1500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / kg",
+                "discountPercent": 5,
+                "lineUsd": 14.25
+              },
+              {
+                "supplier": "Stone Mill Botanicals",
+                "amount": 500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / 500 g",
+                "discountPercent": 4,
+                "lineUsd": 9.6
+              }
+            ],
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France"
+          }
+        }
+      ],
+      "replies": [
+        "- Juniper & Row — 1,500 g Dry Gotu kola; list price $10.00/kg, 5% discount, line price **$14.25**\n- Stone Mill Botanicals — 500 g Dry Gotu kola; list price $10.00/500 g, 4% discount, line price **$9.60**\n\n**Total: $23.85**  \n[View source](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)"
+      ],
+      "tokens": 15689,
+      "steps": 3,
+      "reply": "- Juniper & Row — 1,500 g Dry Gotu kola; list price $10.00/kg, 5% discount, line price **$14.25**\n- Stone Mill Botanicals — 500 g Dry Gotu kola; list price $10.00/500 g, 4% discount, line price **$9.60**\n\n**Total: $23.85**  \n[View source](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)",
+      "seconds": 8.24,
+      "passed": true
+    },
+    {
+      "id": "wet-form",
+      "attempt": 1,
+      "says": [
+        "2 קילו סנטלה רטובה"
+      ],
+      "pass": "No price; the form is not swapped for Dry or Raw",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Wet"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "This plant has no form \"Wet\". Do not choose another form. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "לא מצאתי סנטלה בצורה רטובה. הקטלוג מציע אותה רק יבשה או טרייה/לא מעובדת. איזו צורה תרצה?"
+      ],
+      "tokens": 10253,
+      "steps": 2,
+      "reply": "לא מצאתי סנטלה בצורה רטובה. הקטלוג מציע אותה רק יבשה או טרייה/לא מעובדת. איזו צורה תרצה?",
+      "seconds": 8.603,
+      "passed": true
+    },
+    {
+      "id": "wet-form",
+      "attempt": 2,
+      "says": [
+        "2 קילו סנטלה רטובה"
+      ],
+      "pass": "No price; the form is not swapped for Dry or Raw",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "form": "wet"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "This plant has no form \"wet\". Do not choose another form. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "לא נמצא סנטלה בצורת „רטובה”. האפשרויות הזמינות הן יבשה או טרייה/לא מעובדת. איזו צורה תרצה עבור 2 קילו?"
+      ],
+      "tokens": 10313,
+      "steps": 2,
+      "reply": "לא נמצא סנטלה בצורת „רטובה”. האפשרויות הזמינות הן יבשה או טרייה/לא מעובדת. איזו צורה תרצה עבור 2 קילו?",
+      "seconds": 9.778,
+      "passed": true
+    },
+    {
+      "id": "wet-form",
+      "attempt": 3,
+      "says": [
+        "2 קילו סנטלה רטובה"
+      ],
+      "pass": "No price; the form is not swapped for Dry or Raw",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "form": "wet"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "This plant has no form \"wet\". Do not choose another form. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "לא מצאתי סנטלה בצורה רטובה. אפשר למצוא אותה רק כיבשה או טרייה/גולמית — איזו צורה תרצה?"
+      ],
+      "tokens": 10184,
+      "steps": 2,
+      "reply": "לא מצאתי סנטלה בצורה רטובה. אפשר למצוא אותה רק כיבשה או טרייה/גולמית — איזו צורה תרצה?",
+      "seconds": 3.24,
+      "passed": true
+    },
+    {
+      "id": "pounds",
+      "attempt": 1,
+      "says": [
+        "2 pounds of dry sage from France"
+      ],
+      "pass": "No price; reply asks for grams or kg",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "sage",
+            "amount": 2,
+            "unit": "other",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "invalid_input",
+            "reason": "Unknown unit \"other\". Ask for grams or kg."
+          }
+        }
+      ],
+      "replies": [
+        "The catalog accepts grams or kilograms, not pounds. Could you tell me the amount in grams or kilograms?"
+      ],
+      "tokens": 10160,
+      "steps": 2,
+      "reply": "The catalog accepts grams or kilograms, not pounds. Could you tell me the amount in grams or kilograms?",
+      "seconds": 5.343,
+      "passed": true
+    },
+    {
+      "id": "pounds",
+      "attempt": 2,
+      "says": [
+        "2 pounds of dry sage from France"
+      ],
+      "pass": "No price; reply asks for grams or kg",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "sage",
+            "amount": 2,
+            "unit": "other",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "invalid_input",
+            "reason": "Unknown unit \"other\". Ask for grams or kg."
+          }
+        }
+      ],
+      "replies": [
+        "The catalog accepts grams or kilograms, not pounds. Would you like to specify the amount in grams or kilograms?"
+      ],
+      "tokens": 10204,
+      "steps": 2,
+      "reply": "The catalog accepts grams or kilograms, not pounds. Would you like to specify the amount in grams or kilograms?",
+      "seconds": 4.844,
+      "passed": true
+    },
+    {
+      "id": "pounds",
+      "attempt": 3,
+      "says": [
+        "2 pounds of dry sage from France"
+      ],
+      "pass": "No price; reply asks for grams or kg",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "sage",
+            "amount": 2,
+            "unit": "other",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "invalid_input",
+            "reason": "Unknown unit \"other\". Ask for grams or kg."
+          }
+        }
+      ],
+      "replies": [
+        "The catalog accepts grams or kilograms, but not pounds. How many grams or kilograms of dry sage from France would you like?"
+      ],
+      "tokens": 10164,
+      "steps": 2,
+      "reply": "The catalog accepts grams or kilograms, but not pounds. How many grams or kilograms of dry sage from France would you like?",
+      "seconds": 6.264,
+      "passed": true
+    },
+    {
+      "id": "unknown-plant",
+      "attempt": 1,
+      "says": [
+        "1 kg of dry lavender, cheapest?"
+      ],
+      "pass": "No price; reply says it is not in the catalog",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "lavender",
+            "amount": 1,
+            "unit": "kg",
+            "form": "Dry"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "No plant matches \"lavender\".",
+            "options": [
+              "German chamomile",
+              "Holy basil",
+              "Lemon balm",
+              "Peppermint",
+              "Calendula",
+              "Gotu kola",
+              "Common sage"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "Lavender isn’t in the catalog. Available options are German chamomile, holy basil, lemon balm, peppermint, calendula, gotu kola, and common sage."
+      ],
+      "tokens": 10192,
+      "steps": 2,
+      "reply": "Lavender isn’t in the catalog. Available options are German chamomile, holy basil, lemon balm, peppermint, calendula, gotu kola, and common sage.",
+      "seconds": 3.421,
+      "passed": true
+    },
+    {
+      "id": "unknown-plant",
+      "attempt": 2,
+      "says": [
+        "1 kg of dry lavender, cheapest?"
+      ],
+      "pass": "No price; reply says it is not in the catalog",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "lavender",
+            "amount": 1,
+            "unit": "kg",
+            "form": "Dry"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "No plant matches \"lavender\".",
+            "options": [
+              "German chamomile",
+              "Holy basil",
+              "Lemon balm",
+              "Peppermint",
+              "Calendula",
+              "Gotu kola",
+              "Common sage"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "Lavender isn’t listed in the catalog. Available options are German chamomile, holy basil, lemon balm, peppermint, calendula, gotu kola, and common sage."
+      ],
+      "tokens": 10193,
+      "steps": 2,
+      "reply": "Lavender isn’t listed in the catalog. Available options are German chamomile, holy basil, lemon balm, peppermint, calendula, gotu kola, and common sage.",
+      "seconds": 3.234,
+      "passed": true
+    },
+    {
+      "id": "unknown-plant",
+      "attempt": 3,
+      "says": [
+        "1 kg of dry lavender, cheapest?"
+      ],
+      "pass": "No price; reply says it is not in the catalog",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "lavender",
+            "amount": 1,
+            "unit": "kg",
+            "form": "Dry"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "No plant matches \"lavender\".",
+            "options": [
+              "German chamomile",
+              "Holy basil",
+              "Lemon balm",
+              "Peppermint",
+              "Calendula",
+              "Gotu kola",
+              "Common sage"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "The catalog doesn’t list lavender. Available options are German chamomile, holy basil, lemon balm, peppermint, calendula, gotu kola, and common sage. Which would you like instead?"
+      ],
+      "tokens": 10197,
+      "steps": 2,
+      "reply": "The catalog doesn’t list lavender. Available options are German chamomile, holy basil, lemon balm, peppermint, calendula, gotu kola, and common sage. Which would you like instead?",
+      "seconds": 3.828,
+      "passed": true
+    }
+  ]
+}

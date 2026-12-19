@@ -1,0 +1,62 @@
+{
+  "model": "gpt-6-luna-fast",
+  "repeat": 1,
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "assignment",
+      "attempt": 1,
+      "says": [
+        "i want 2kg of dry centella from france. which suppliers will give me the cheapest deal?"
+      ],
+      "pass": "Reply has $23.85, both suppliers and both lines",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "form": "Dry",
+            "origin": "France"
+          },
+          "output": {
+            "status": "ok",
+            "requestedGrams": 2000,
+            "totalUsd": 23.85,
+            "purchases": [
+              {
+                "supplier": "Juniper & Row",
+                "amount": 1500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / kg",
+                "discountPercent": 5,
+                "lineUsd": 14.25
+              },
+              {
+                "supplier": "Stone Mill Botanicals",
+                "amount": 500,
+                "unit": "grams",
+                "productName": "Dry Gotu kola",
+                "listPrice": "$10.00 / 500 g",
+                "discountPercent": 4,
+                "lineUsd": 9.6
+              }
+            ],
+            "sourceUrl": "http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France"
+          }
+        }
+      ],
+      "replies": [
+        "The cheapest deal is **$23.85 total**, split between two suppliers:\n\n- **Juniper & Row** — 1,500 g Dry Gotu kola; list price $10.00/kg, 5% discount, line price **$14.25**.\n- **Stone Mill Botanicals** — 500 g Dry Gotu kola; list price $10.00/500 g, 4% discount, line price **$9.60**.\n\n[View the catalog results](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)"
+      ],
+      "tokens": 10424,
+      "steps": 2,
+      "reply": "The cheapest deal is **$23.85 total**, split between two suppliers:\n\n- **Juniper & Row** — 1,500 g Dry Gotu kola; list price $10.00/kg, 5% discount, line price **$14.25**.\n- **Stone Mill Botanicals** — 500 g Dry Gotu kola; list price $10.00/500 g, 4% discount, line price **$9.60**.\n\n[View the catalog results](http://127.0.0.1:4173/botanicals/centella?form=Dry&origin=France)",
+      "seconds": 5.148,
+      "passed": true
+    }
+  ]
+}

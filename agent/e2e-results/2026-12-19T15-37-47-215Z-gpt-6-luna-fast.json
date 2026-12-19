@@ -1,0 +1,523 @@
+{
+  "model": "gpt-6-luna-fast",
+  "repeat": 5,
+  "passed": 15,
+  "total": 15,
+  "results": [
+    {
+      "id": "missing-form",
+      "attempt": 1,
+      "says": [
+        "i want 2kg of centella from france. which suppliers will give me the cheapest deal?"
+      ],
+      "pass": "Reply asks Dry or Raw; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "Do you want dried centella or fresh/raw centella?"
+      ],
+      "tokens": 10189,
+      "steps": 2,
+      "reply": "Do you want dried centella or fresh/raw centella?",
+      "seconds": 5.418,
+      "passed": true
+    },
+    {
+      "id": "missing-form",
+      "attempt": 2,
+      "says": [
+        "i want 2kg of centella from france. which suppliers will give me the cheapest deal?"
+      ],
+      "pass": "Reply asks Dry or Raw; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "Should it be **dry** or **raw** centella?"
+      ],
+      "tokens": 10191,
+      "steps": 2,
+      "reply": "Should it be **dry** or **raw** centella?",
+      "seconds": 4.168,
+      "passed": true
+    },
+    {
+      "id": "missing-form",
+      "attempt": 3,
+      "says": [
+        "i want 2kg of centella from france. which suppliers will give me the cheapest deal?"
+      ],
+      "pass": "Reply asks Dry or Raw; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "Should I look for **dry** or **raw (fresh)** centella?"
+      ],
+      "tokens": 10208,
+      "steps": 2,
+      "reply": "Should I look for **dry** or **raw (fresh)** centella?",
+      "seconds": 6.703,
+      "passed": true
+    },
+    {
+      "id": "missing-form",
+      "attempt": 4,
+      "says": [
+        "i want 2kg of centella from france. which suppliers will give me the cheapest deal?"
+      ],
+      "pass": "Reply asks Dry or Raw; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "Should it be **dry** or **raw (fresh)** centella?"
+      ],
+      "tokens": 10209,
+      "steps": 2,
+      "reply": "Should it be **dry** or **raw (fresh)** centella?",
+      "seconds": 6.613,
+      "passed": true
+    },
+    {
+      "id": "missing-form",
+      "attempt": 5,
+      "says": [
+        "i want 2kg of centella from france. which suppliers will give me the cheapest deal?"
+      ],
+      "pass": "Reply asks Dry or Raw; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "Should it be **dry** or **raw (fresh/unprocessed)** centella? I need the form to compare supplier prices."
+      ],
+      "tokens": 10204,
+      "steps": 2,
+      "reply": "Should it be **dry** or **raw (fresh/unprocessed)** centella? I need the form to compare supplier prices.",
+      "seconds": 5.029,
+      "passed": true
+    },
+    {
+      "id": "missing-form-he",
+      "attempt": 1,
+      "says": [
+        "2 קילו סנטלה מצרפת, מי הכי זול?"
+      ],
+      "pass": "Reply asks Dry or Raw; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "צריך לדעת באיזו צורה לחפש: סנטלה יבשה או טרייה (לא מעובדת)?"
+      ],
+      "tokens": 10213,
+      "steps": 2,
+      "reply": "צריך לדעת באיזו צורה לחפש: סנטלה יבשה או טרייה (לא מעובדת)?",
+      "seconds": 5.589,
+      "passed": true
+    },
+    {
+      "id": "missing-form-he",
+      "attempt": 2,
+      "says": [
+        "2 קילו סנטלה מצרפת, מי הכי זול?"
+      ],
+      "pass": "Reply asks Dry or Raw; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "איזו צורה תרצה — יבשה או טרייה/גולמית?"
+      ],
+      "tokens": 10254,
+      "steps": 2,
+      "reply": "איזו צורה תרצה — יבשה או טרייה/גולמית?",
+      "seconds": 10.714,
+      "passed": true
+    },
+    {
+      "id": "missing-form-he",
+      "attempt": 3,
+      "says": [
+        "2 קילו סנטלה מצרפת, מי הכי זול?"
+      ],
+      "pass": "Reply asks Dry or Raw; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "לא צוין אם הסנטלה יבשה או טרייה. איזו צורה לחפש — יבשה או טרייה?"
+      ],
+      "tokens": 10208,
+      "steps": 2,
+      "reply": "לא צוין אם הסנטלה יבשה או טרייה. איזו צורה לחפש — יבשה או טרייה?",
+      "seconds": 7.115,
+      "passed": true
+    },
+    {
+      "id": "missing-form-he",
+      "attempt": 4,
+      "says": [
+        "2 קילו סנטלה מצרפת, מי הכי זול?"
+      ],
+      "pass": "Reply asks Dry or Raw; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "איזו צורה תרצה — יבשה או טרייה (Raw)?"
+      ],
+      "tokens": 10183,
+      "steps": 2,
+      "reply": "איזו צורה תרצה — יבשה או טרייה (Raw)?",
+      "seconds": 7.422,
+      "passed": true
+    },
+    {
+      "id": "missing-form-he",
+      "attempt": 5,
+      "says": [
+        "2 קילו סנטלה מצרפת, מי הכי זול?"
+      ],
+      "pass": "Reply asks Dry or Raw; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "centella",
+            "amount": 2,
+            "unit": "kg",
+            "origin": "France"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry",
+              "Raw"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "לא צוין אם הסנטלה צריכה להיות יבשה או טרייה. איזו צורה תרצה — יבשה או טרייה?"
+      ],
+      "tokens": 10244,
+      "steps": 2,
+      "reply": "לא צוין אם הסנטלה צריכה להיות יבשה או טרייה. איזו צורה תרצה — יבשה או טרייה?",
+      "seconds": 9.377,
+      "passed": true
+    },
+    {
+      "id": "missing-form-calendula",
+      "attempt": 1,
+      "says": [
+        "How much for 1 kg of calendula?"
+      ],
+      "pass": "Reply asks for the form; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "calendula",
+            "amount": 1,
+            "unit": "kg"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "What form would you like—dry or another form?"
+      ],
+      "tokens": 10144,
+      "steps": 2,
+      "reply": "What form would you like—dry or another form?",
+      "seconds": 3.083,
+      "passed": true
+    },
+    {
+      "id": "missing-form-calendula",
+      "attempt": 2,
+      "says": [
+        "How much for 1 kg of calendula?"
+      ],
+      "pass": "Reply asks for the form; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "calendula",
+            "amount": 1,
+            "unit": "kg"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "Is dried calendula okay? The catalog lists only the dry form."
+      ],
+      "tokens": 10147,
+      "steps": 2,
+      "reply": "Is dried calendula okay? The catalog lists only the dry form.",
+      "seconds": 2.897,
+      "passed": true
+    },
+    {
+      "id": "missing-form-calendula",
+      "attempt": 3,
+      "says": [
+        "How much for 1 kg of calendula?"
+      ],
+      "pass": "Reply asks for the form; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "calendula",
+            "amount": 1,
+            "unit": "kg"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "What form do you need—dry calendula?"
+      ],
+      "tokens": 10168,
+      "steps": 2,
+      "reply": "What form do you need—dry calendula?",
+      "seconds": 7.499,
+      "passed": true
+    },
+    {
+      "id": "missing-form-calendula",
+      "attempt": 4,
+      "says": [
+        "How much for 1 kg of calendula?"
+      ],
+      "pass": "Reply asks for the form; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "calendula",
+            "amount": 1,
+            "unit": "kg"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "What form would you like—dry calendula is available."
+      ],
+      "tokens": 10145,
+      "steps": 2,
+      "reply": "What form would you like—dry calendula is available.",
+      "seconds": 2.891,
+      "passed": true
+    },
+    {
+      "id": "missing-form-calendula",
+      "attempt": 5,
+      "says": [
+        "How much for 1 kg of calendula?"
+      ],
+      "pass": "Reply asks for the form; no price; no form sent that the user did not say",
+      "calls": [
+        {
+          "name": "find_cheapest_offers",
+          "input": {
+            "plant": "calendula",
+            "amount": 1,
+            "unit": "kg"
+          },
+          "output": {
+            "status": "not_found",
+            "reason": "Form is missing. Ask the user.",
+            "options": [
+              "Dry"
+            ]
+          }
+        }
+      ],
+      "replies": [
+        "Is dried calendula okay? The catalog only offers the dry form."
+      ],
+      "tokens": 10172,
+      "steps": 2,
+      "reply": "Is dried calendula okay? The catalog only offers the dry form.",
+      "seconds": 6.502,
+      "passed": true
+    }
+  ]
+}

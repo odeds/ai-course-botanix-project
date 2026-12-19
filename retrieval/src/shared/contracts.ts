@@ -55,7 +55,7 @@ export type Step = StepBase & (
   | { kind: 'calculate'; inputs: CalculationInput[]; formula: string;
       result: { value: number; unit: string } }
 );
-export interface InvestigationRequest {
+export interface RetrieverRequest {
   question: string; mode: 'keyword' | 'vector' | 'graph';
   topK?: number; evidenceLimit?: number;
 }
@@ -63,11 +63,11 @@ export interface RetrievalBudget {
   topK: number; evidenceLimit: number;
   contextMessageIds: string[]; contextTokens: number | null;
 }
-export interface Investigation {
+export interface Retriever {
   answer: string; evidence: Evidence[]; steps: Step[];
   gaps: string[]; conflicts: string[]; budget: RetrievalBudget;
   graph: { nodes: {id: string; label: string; kind: string}[];
            edges: GraphEdge[] };
 }
-export interface Retriever { search(question: string, k: number): Promise<Hit[]> }
+export interface SearchRetriever { search(question: string, k: number): Promise<Hit[]> }
 export interface Embedder { embed(text: string): Promise<number[]> }

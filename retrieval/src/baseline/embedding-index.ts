@@ -4,7 +4,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { textHash, type MessageDocument } from './documents.js';
-import { validateVector, type DocumentEmbedder } from './vector.js';
+import { validateVector, type DocumentEmbedder } from '../shared/openai-embedder.js';
 
 /** Committed to Git, so teammates can use the vectors without paying to embed the emails again. */
 export const INDEX_FILE = fileURLToPath(new URL('../../data/embeddings.json', import.meta.url));

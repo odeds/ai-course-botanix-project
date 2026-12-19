@@ -3,12 +3,12 @@ import { parseArgs } from 'node:util';
 import { createDriver, neo4jConfigFromEnv } from '../shared/neo4j.js';
 import { loadDocuments } from './documents.js';
 import { buildEmbeddingIndex, INDEX_FILE, readEmbeddingIndex, writeEmbeddingIndex } from './embedding-index.js';
-import { createOpenAIEmbedder, listPriceUsd, openAIConfigFromEnv } from './openai.js';
+import { createOpenAIEmbedder, listPriceUsd, embeddingConfigFromEnv } from '../shared/openai-embedder.js';
 import { storeEmbeddings } from './persist.js';
 
 async function main(): Promise<void> {
   const { values } = parseArgs({ options: { neo4j: { type: 'boolean', default: false } } });
-  const embedder = createOpenAIEmbedder(openAIConfigFromEnv());
+  const embedder = createOpenAIEmbedder(embeddingConfigFromEnv());
   const { index, embedded, reused, tokens } = await buildEmbeddingIndex(
     await loadDocuments(),
     embedder,

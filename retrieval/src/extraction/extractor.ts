@@ -1,6 +1,7 @@
 import type { EmailThread } from '../import/schema.js';
 import { buildExtractionPrompt } from './prompt.js';
-import type { Generation, LLMProvider, TokenUsage } from './provider.js';
+import type { TokenUsage } from '../shared/openai-structured.js';
+import type { Generation, LLMProvider } from './provider.js';
 import { ExtractionResultSchema, type ExtractionResult } from './schema.js';
 import { validatePredicate } from './predicates.js';
 import { checkEvidence, type EvidenceIssue } from './evidence.js';

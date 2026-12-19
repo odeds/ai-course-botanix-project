@@ -1,18 +1,18 @@
 import '../shared/env.js';
 import { parseArgs } from 'node:util';
 import { z } from 'zod';
-import type { InvestigationRequest, Retriever } from '../shared/contracts.js';
+import type { RetrieverRequest, SearchRetriever } from '../shared/contracts.js';
 import { runBaseline } from './baseline.js';
 import { loadDocuments, type MessageDocument } from './documents.js';
 import { readEmbeddingIndex } from './embedding-index.js';
 import { createKeywordRetriever } from './keyword.js';
-import { createOpenAIEmbedder, openAIConfigFromEnv } from './openai.js';
+import { createOpenAIEmbedder, embeddingConfigFromEnv } from '../shared/openai-embedder.js';
 import { createVectorRetriever } from './vector.js';
 
 const USAGE = 'Usage: npm run search -- "question" [--mode keyword|vector] [--top-k 5] [--evidence-limit 30]';
 
-async function loadVectorRetriever(documents: MessageDocument[]): Promise<Retriever> {
-  const embedder = createOpenAIEmbedder(openAIConfigFromEnv());
+async function loadVectorRetriever(documents: MessageDocument[]): Promise<SearchRetriever> {
+  const embedder = createOpenAIEmbedder(embeddingConfigFromEnv());
   const index = await readEmbeddingIndex();
   if (!index) throw new Error('no embedding index yet; run npm run index');
   return createVectorRetriever(documents, index, embedder);
@@ -35,7 +35,7 @@ async function main(): Promise<void> {
     mode: values.mode,
     topK: values['top-k'] === undefined ? undefined : Number(values['top-k']),
     evidenceLimit: values['evidence-limit'] === undefined ? undefined : Number(values['evidence-limit']),
-  } as InvestigationRequest;
+  } as RetrieverRequest;
 
   const documents = await loadDocuments();
   const retrievers =
@@ -47,7 +47,7 @@ async function main(): Promise<void> {
   console.log(step.explanation);
   step.hits.forEach((hit, i) => {
     const { subject, body } = context[i];
-    console.log(`${String(i + 1).padStart(2)}. ${hit.messageId}  ${hit.score.toFixed(4)}  [${subject}] ${body.slice(0, 70)}`);
+    console.log(`${String(i + 1).padStart(2)}. ${hit.messageId}  ${hit.score.toFixed(4)}  [${subject}] ${body.slice(0, 700)}`);
   });
   console.log('Budget:', JSON.stringify(budget));
 }

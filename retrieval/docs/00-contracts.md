@@ -10,7 +10,7 @@ retrieval/
   src/import/                # package 01
   src/extraction/            # package 02
   src/baseline/              # package 03
-  src/investigation/         # package 04 + HTTP routes
+  src/retriever/             # package 04 + HTTP routes
   ui/                        # package 05
   evaluation/                # package 06
   package.json, compose.yaml, .env.example
@@ -92,7 +92,7 @@ export type Step = StepBase & (
   | { kind: 'calculate'; inputs: CalculationInput[]; formula: string;
       result: { value: number; unit: string } }
 );
-export interface InvestigationRequest {
+export interface RetrieverRequest {
   question: string; mode: 'keyword' | 'vector' | 'graph';
   topK?: number; evidenceLimit?: number;
 }
@@ -100,25 +100,25 @@ export interface RetrievalBudget {
   topK: number; evidenceLimit: number;
   contextMessageIds: string[]; contextTokens: number | null;
 }
-export interface Investigation {
+export interface Retriever {
   answer: string; evidence: Evidence[]; steps: Step[];
   gaps: string[]; conflicts: string[]; budget: RetrievalBudget;
   graph: { nodes: {id: string; label: string; kind: string}[];
            edges: GraphEdge[] };
 }
-export interface Retriever { search(question: string, k: number): Promise<Hit[]> }
+export interface SearchRetriever { search(question: string, k: number): Promise<Hit[]> }
 export interface Embedder { embed(text: string): Promise<number[]> }
 ```
 
 Plant identity rules: `Plant.name` equals its preferred `commonName`; `aliases` stores reviewed alternative common names. IDs are stable reviewed identifiers, not hashes of mutable names. A non-null scientific name requires `scientificNameSource`; unknown names remain null. A product's `plantId` requires `plantLinkSource`; omit both when unresolved. Keep a small versioned, reviewed mapping in `src/shared/plant-names.json`, separate from the unchanged email dataset. Record reference URL, optional record ID, reviewer and ISO review date; preserve the source's scientific spelling. Name normalization generates candidates only. Never merge solely on similarity or guess a scientific name. Keep unresolved mentions with message ID, exact quote and candidate IDs for review; Zod checks structure, not botanical correctness.
 
-Trace rules: populate each variant from actual operations. `query`, when present, contains the executed parameterized Cypher, its JSON-safe parameters and actual returned row count. `messageIds` lists the step's source messages; traversal edges use the same IDs as `Investigation.graph`. Search includes actual ranked hits and scores. Aggregate groups retain distinct incident IDs and supporting messages; each count equals the number of distinct incident IDs in that group. `denominator` counts distinct incidents across the selected population. Calculation inputs retain units and sources, and `formula` refers to input names. Convert Neo4j integers and timestamps at the API boundary. The UI must not parse `explanation` to reconstruct results.
+Trace rules: populate each variant from actual operations. `query`, when present, contains the executed parameterized Cypher, its JSON-safe parameters and actual returned row count. `messageIds` lists the step's source messages; traversal edges use the same IDs as `Retriever.graph`. Search includes actual ranked hits and scores. Aggregate groups retain distinct incident IDs and supporting messages; each count equals the number of distinct incident IDs in that group. `denominator` counts distinct incidents across the selected population. Calculation inputs retain units and sources, and `formula` refers to input names. Convert Neo4j integers and timestamps at the API boundary. The UI must not parse `explanation` to reconstruct results.
 
 Neo4j property map: `Thread.id`, `Message.id`, `Message.body`, `Message.sentAt` (Neo4j datetime), `EmailAddress.address`, `Entity.id/kind/name/aliases`, `Claim.id/predicate/value/quantity/unit/period/eventDate/assertedAt/modality`. `SUPPORTED_BY` has `quotes: string[]` per message. Claim role IDs map to relationships, not nested objects. Plant entities also store `commonName` and `scientificName` (absent in Neo4j when unknown, null at API boundary). Flatten `scientificNameSource` into `scientificNameSourceUrl/scientificNameSourceRecordId/scientificNameReviewedBy/scientificNameReviewedAt` properties. Product entities store `form`; `plantId` maps to `(product)-[:OF_PLANT]->(plant)`, with `plantLinkSource` flattened onto that relationship as `sourceUrl/sourceRecordId/reviewedBy/reviewedAt`. Do not persist the API source objects as nested properties. Store message embedding and model ID on Message. Normalize all timestamps to ISO strings at API boundary. Use stable IDs and parameterized Cypher. Do not store arbitrary nested JSON as Neo4j properties. Validate evidence as exact substrings and deduplicate quotes.
 
 HTTP contracts (04 owns route registration; 05 consumes):
 - `GET /api/messages/:id` → EmailMessage plus threadId and subject, 404 if missing.
-- `POST /api/investigate` with `InvestigationRequest` → `Investigation`.
+- `POST /api/investigate` with `RetrieverRequest` → `Retriever`.
 - Optional `topK` defaults to 5; optional `evidenceLimit` defaults to 30. Both must be integers from 1 to 56 for this corpus, with `topK <= evidenceLimit`; reject invalid values with HTTP 400 rather than silently clamping. `topK` controls ranked baseline hits or graph seed hits; `evidenceLimit` caps distinct original messages supplied to answer generation after any expansion.
 - Return effective limits and actual distinct context IDs in `budget`. `contextTokens` counts the serialized source-message context using the answer model's tokenizer, or is null if unavailable; never invent a count. Whole-corpus aggregation may inspect more messages than `evidenceLimit`; retain its full incident/message provenance in aggregate steps and mark its scope explicitly. The limit caps original-message context, not aggregate rows or source IDs.
 - Return explicit errors, not mock success. UI can use fixtures matching the contract.

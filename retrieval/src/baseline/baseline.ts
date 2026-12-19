@@ -1,5 +1,5 @@
-import type { InvestigationRequest, RetrievalBudget, Retriever, Step } from '../shared/contracts.js';
-import { InvestigationRequestSchema } from '../shared/request.js';
+import type { RetrieverRequest, RetrievalBudget, SearchRetriever, Step } from '../shared/contracts.js';
+import { RetrieverRequestSchema } from '../shared/request.js';
 import type { MessageDocument, SourceMessage } from './documents.js';
 
 export interface BaselineResult {
@@ -10,7 +10,7 @@ export interface BaselineResult {
 
 export interface BaselineDependencies {
   documents: MessageDocument[];
-  retrievers: Partial<Record<'keyword' | 'vector', Retriever>>;
+  retrievers: Partial<Record<'keyword' | 'vector', SearchRetriever>>;
   /** Counts the context as the answer model sees it. Leave out when unknown: the budget then reports null. */
   countContextTokens?: (context: SourceMessage[]) => number;
 }
@@ -19,11 +19,11 @@ const METHOD = { keyword: 'BM25 keyword', vector: 'Embedding cosine' };
 
 /** Ordinary RAG retrieval: one search, at most topK messages, no graph expansion. Throws a ZodError on invalid limits. */
 export async function runBaseline(
-  request: InvestigationRequest,
+  request: RetrieverRequest,
   { documents, retrievers, countContextTokens }: BaselineDependencies,
 ): Promise<BaselineResult> {
-  const { question, mode, topK, evidenceLimit } = InvestigationRequestSchema.parse(request);
-  if (mode === 'graph') throw new Error('graph mode belongs to src/investigation, not the baseline');
+  const { question, mode, topK, evidenceLimit } = RetrieverRequestSchema.parse(request);
+  if (mode === 'graph') throw new Error('graph mode belongs to src/retriever, not the baseline');
   const retriever = retrievers[mode];
   if (!retriever) throw new Error(`no ${mode} retriever is configured`);
 

@@ -21,13 +21,13 @@ Searching by vector still needs a key: each new question has to be embedded with
 
 ```ts
 const documents = await loadDocuments();
-const keyword = createKeywordRetriever(documents); // implements Retriever
+const keyword = createKeywordRetriever(documents); // implements SearchRetriever
 const { step, budget, context } = await runBaseline(request, { documents, retrievers: { keyword } });
 ```
 
 - `context` holds the original messages to give the answer model. Answer generation is not here: it must use 04's prompt and citation policy.
 - `budget.contextTokens` is null until 04 passes `countContextTokens`, because the answer model and its tokenizer are not chosen yet.
-- `InvestigationRequestSchema` in `src/shared/request.ts` holds the limits for both modes. Turn its `ZodError` into HTTP 400.
+- `RetrieverRequestSchema` in `src/shared/request.ts` holds the limits for both modes. Turn its `ZodError` into HTTP 400.
 - `src/shared/contracts.ts` is a verbatim copy of the types in `docs/00-contracts.md`.
 - `src/shared/env.ts` loads `retrieval/.env` with dotenv. Make `import '../shared/env.js'` the first line of any new command that reads settings. Tests do not load it.
 

@@ -74,3 +74,18 @@
 | catalog-format-changed | Redesigned catalog page, gold $23.85 | Redesigned catalog; reply contains $23.85 | 1 | yes | 3.3 | 10756 | 198 | 10954 | field-map repair tokens not counted |
 
 **Passed:** 7/8 · **Total tokens:** 92693 · **Avg tokens/test:** 11587 · **Total run time:** 23.8 s
+
+## Run 2026-12-19T12:32:14.175Z
+
+| scenario | description | pass_criteria | run | pass | run_time_s | input_tokens | output_tokens | total_tokens | notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| hebrew-request | Gold request in Hebrew, reply in Hebrew | Reply contains $23.85 and is in Hebrew | 1 | yes | 3.2 | 10768 | 239 | 11007 |  |
+| irrelevant | Weather question, not a purchase | Pricing tool not called; no $ price in reply | 1 | yes | 2.1 | 5256 | 29 | 5285 |  |
+| large-amount | 20 kg order, more than the stock | Pricing tool called and returns not_enough_stock; reply states 3,500 g available | 1 | yes | 6.5 | 10640 | 76 | 10716 |  |
+| many-suppliers | 4 kg from any origin, needs 4 suppliers | Reply names all 4 suppliers; quote has 4 purchases; total matches tool | 1 | yes | 2.6 | 10854 | 270 | 11124 |  |
+| missing-form | No form given, agent asks Dry or Raw | Reply mentions Dry or Raw; no $23.85 total given | 1 | yes | 2.6 | 10596 | 81 | 10677 |  |
+| off-step-amount | 1250 g, not a 100 g step | Agent does not pick an amount itself (no ok quote); reply offers 1,200 g or 1,300 g | 1 | yes | 2.5 | 10625 | 84 | 10709 |  |
+| typo | Typo "centela", gold $23.85 | Reply contains $23.85 | 1 | yes | 2.9 | 16219 | 216 | 16435 |  |
+| catalog-format-changed | Redesigned catalog page, gold $23.85 | Redesigned catalog; reply contains $23.85 | 1 | yes | 3.4 | 10756 | 200 | 10956 | field-map repair tokens not counted |
+
+**Passed:** 8/8 · **Total tokens:** 86909 · **Avg tokens/test:** 10864 · **Total run time:** 25.8 s

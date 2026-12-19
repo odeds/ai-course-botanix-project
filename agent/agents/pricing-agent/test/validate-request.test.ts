@@ -158,9 +158,27 @@ test("the tool returns a reason when the site is down", async (t) => {
   assert.match(output.status === "not_found" ? output.reason : "", /500/);
 });
 
-async function runTool(input: ToolInput): Promise<ToolOutput> {
+test("the tool asks for the form when the model invents one the user never said", async (t) => {
+  useSitePages(t);
+  const messages = [{ role: "user", content: "Buy 2 kg of centella from France." }];
+  for (const form of ["Dry", "Raw"]) {
+    const output = await runTool({ plant: "centella", amount: 2, unit: "kg", form, origin: "France" }, { messages });
+    assert.equal(output.status, "not_found", form);
+    assert.equal(output.status === "not_found" && output.reason, "Form is missing. Ask the user.", form);
+    assert.deepEqual(output.status === "not_found" && output.options, ["Dry", "Raw"], form);
+  }
+});
+
+test("the tool keeps the form the user named", async (t) => {
+  useSitePages(t);
+  const messages = [{ role: "user", content: [{ type: "text", text: "Buy 2 kg of dry centella from France." }] }];
+  const output = await runTool({ plant: "centella", amount: 2, unit: "kg", form: "Dry", origin: "France" }, { messages });
+  assert.equal(output.status === "ok" && output.totalUsd, 23.85);
+});
+
+async function runTool(input: ToolInput, context: object = {}): Promise<ToolOutput> {
   const execute = findCheapestOffers.execute as unknown as (input: ToolInput, context: object) => Promise<ToolOutput>;
-  return execute(input, {});
+  return execute(input, context);
 }
 
 /** Serves the real supplier pages without a running server, and records the URLs that were read. */

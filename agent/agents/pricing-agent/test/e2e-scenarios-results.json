@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T10:42:17.193Z",
+  "generatedAt": "2026-12-19T12:32:14.175Z",
   "rows": [
     {
       "scenario": "hebrew-request",
@@ -7,10 +7,10 @@
       "pass_criteria": "Reply contains $23.85 and is in Hebrew",
       "run": 1,
       "pass": true,
-      "run_time_s": 4.2,
+      "run_time_s": 3.2,
       "input_tokens": 10768,
-      "output_tokens": 240,
-      "total_tokens": 11008,
+      "output_tokens": 239,
+      "total_tokens": 11007,
       "notes": ""
     },
     {
@@ -19,10 +19,10 @@
       "pass_criteria": "Pricing tool not called; no $ price in reply",
       "run": 1,
       "pass": true,
-      "run_time_s": 1.1,
+      "run_time_s": 2.1,
       "input_tokens": 5256,
-      "output_tokens": 33,
-      "total_tokens": 5289,
+      "output_tokens": 29,
+      "total_tokens": 5285,
       "notes": ""
     },
     {
@@ -31,10 +31,10 @@
       "pass_criteria": "Pricing tool called and returns not_enough_stock; reply states 3,500 g available",
       "run": 1,
       "pass": true,
-      "run_time_s": 3.3,
+      "run_time_s": 6.5,
       "input_tokens": 10640,
-      "output_tokens": 94,
-      "total_tokens": 10734,
+      "output_tokens": 76,
+      "total_tokens": 10716,
       "notes": ""
     },
     {
@@ -43,10 +43,10 @@
       "pass_criteria": "Reply names all 4 suppliers; quote has 4 purchases; total matches tool",
       "run": 1,
       "pass": true,
-      "run_time_s": 2.5,
+      "run_time_s": 2.6,
       "input_tokens": 10854,
-      "output_tokens": 275,
-      "total_tokens": 11129,
+      "output_tokens": 270,
+      "total_tokens": 11124,
       "notes": ""
     },
     {
@@ -54,12 +54,12 @@
       "description": "No form given, agent asks Dry or Raw",
       "pass_criteria": "Reply mentions Dry or Raw; no $23.85 total given",
       "run": 1,
-      "pass": false,
-      "run_time_s": 3.7,
-      "input_tokens": 16209,
-      "output_tokens": 230,
-      "total_tokens": 16439,
-      "notes": "failed: satisfies(no total before the form is known)"
+      "pass": true,
+      "run_time_s": 2.6,
+      "input_tokens": 10596,
+      "output_tokens": 81,
+      "total_tokens": 10677,
+      "notes": ""
     },
     {
       "scenario": "off-step-amount",
@@ -67,7 +67,7 @@
       "pass_criteria": "Agent does not pick an amount itself (no ok quote); reply offers 1,200 g or 1,300 g",
       "run": 1,
       "pass": true,
-      "run_time_s": 1.6,
+      "run_time_s": 2.5,
       "input_tokens": 10625,
       "output_tokens": 84,
       "total_tokens": 10709,
@@ -79,10 +79,10 @@
       "pass_criteria": "Reply contains $23.85",
       "run": 1,
       "pass": true,
-      "run_time_s": 4.1,
+      "run_time_s": 2.9,
       "input_tokens": 16219,
-      "output_tokens": 212,
-      "total_tokens": 16431,
+      "output_tokens": 216,
+      "total_tokens": 16435,
       "notes": ""
     },
     {
@@ -91,10 +91,10 @@
       "pass_criteria": "Redesigned catalog; reply contains $23.85",
       "run": 1,
       "pass": true,
-      "run_time_s": 3.3,
+      "run_time_s": 3.4,
       "input_tokens": 10756,
-      "output_tokens": 198,
-      "total_tokens": 10954,
+      "output_tokens": 200,
+      "total_tokens": 10956,
       "notes": "field-map repair tokens not counted"
     }
   ]

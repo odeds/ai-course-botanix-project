@@ -3,6 +3,7 @@ import { z } from "zod";
 import { DEFAULT_PURCHASE_STEP_GRAMS } from "../consts.ts";
 import type { QuoteResponse } from "../interfaces.ts";
 import { findCheapestOffers } from "../lib/quote.ts";
+import { userNamedForm, userTexts } from "../lib/user-named-form.ts";
 
 /*
  * The input uses zod because the model needs a JSON schema to call a tool. The price
@@ -21,7 +22,12 @@ export default defineTool({
     stepGrams: z.number().int().positive().optional()
       .describe(`Purchase step in grams. Omit for ${DEFAULT_PURCHASE_STEP_GRAMS} g.`),
   }),
-  async execute(input): Promise<QuoteResponse> {
+  async execute(input, ctx): Promise<QuoteResponse> {
+    // The model sometimes invents a form; keep it only if the user named one.
+    const messages = ctx?.messages;
+    if (input.form && messages?.length && !userNamedForm(userTexts(messages))) {
+      return findCheapestOffers({ ...input, form: undefined });
+    }
     return findCheapestOffers(input);
   },
 });

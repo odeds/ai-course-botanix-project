@@ -1,6 +1,6 @@
 # 04 — Graph investigation and answer generation
 
-**Goal:** learn how graph traversal, aggregation and calculation supplement similarity search. Own `src/investigation/` and HTTP endpoints. Use [contracts](00-contracts.md). Start with a tiny hand-built graph or mocked Retriever before 01–03 finish.
+**Goal:** learn how graph traversal, aggregation and calculation supplement similarity search. Own `src/retriever/` and HTTP endpoints. Use [contracts](00-contracts.md). Start with a tiny hand-built graph or mocked SearchRetriever before 01–03 finish.
 
 ```mermaid
 flowchart LR

@@ -6,7 +6,8 @@ import { EmailDatasetSchema } from '../import/schema.js';
 import { buildImportPlan } from '../import/plan.js';
 import { buildExtractionPrompt } from './prompt.js';
 import { extract, ExtractionValidationError } from './extractor.js';
-import { OpenAIProvider, openAIConfigFromEnv } from './openai-provider.js';
+import { openAIConfigFromEnv } from '../shared/openai-structured.js';
+import { OpenAIProvider } from './openai-provider.js';
 import type { LLMProvider } from './provider.js';
 
 const DATASET = fileURLToPath(new URL('../../data/emails.json', import.meta.url));

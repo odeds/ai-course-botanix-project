@@ -1,10 +1,5 @@
+import type { TokenUsage } from '../shared/openai-structured.js';
 import type { ExtractionPrompt } from './prompt.js';
-
-export interface TokenUsage {
-  inputTokens: number;
-  outputTokens: number;
-  totalTokens: number;
-}
 
 export interface Generation {
   output: unknown;

@@ -1,6 +1,6 @@
 # 03 — Keyword and vector baseline
 
-**Goal:** establish what ordinary RAG can do before adding graph traversal. Own `src/baseline/`. Can develop on JSON without 01; implement the shared Retriever interface.
+**Goal:** establish what ordinary RAG can do before adding graph traversal. Own `src/baseline/`. Can develop on JSON without 01; implement the shared SearchRetriever interface.
 
 ```mermaid
 flowchart LR
@@ -37,4 +37,4 @@ const cosine = (a: number[], b: number[]) => {
 - Compare keyword vs semantic matches; note whether PU-317 emails appear without graph expansion.
 - Test cosine, ties, empty queries, embedding dimension mismatch, request defaults and invalid limits. Verify returned hits and budget match actual retrieval. Record provider/model and indexing cost.
 - Explain why similarity is not truth, and why top-k can miss a necessary piece of evidence.
-- Handoff: Retriever implementations and index command. 04 can use a fake ranked list while you build.
+- Handoff: SearchRetriever implementations and index command. 04 can use a fake ranked list while you build.

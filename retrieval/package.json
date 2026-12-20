@@ -9,7 +9,9 @@
     "test": "vitest run --no-file-parallelism",
     "typecheck": "tsc --noEmit",
     "extract": "tsx src/extraction/cli.ts",
-    "extract:batch": "tsx src/extraction/batch-cli.ts"
+    "extract:batch": "tsx src/extraction/batch-cli.ts",
+    "retriever": "tsx src/retriever/cli.ts",
+    "retriever:prepare": "tsx src/retriever/prepare-cli.ts"
   },
   "engines": {
     "node": ">=22"

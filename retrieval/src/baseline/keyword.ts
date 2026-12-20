@@ -1,4 +1,4 @@
-import type { Retriever } from '../shared/contracts.js';
+import type { SearchRetriever } from '../shared/contracts.js';
 import type { MessageDocument } from './documents.js';
 import { topHits } from './rank.js';
 
@@ -34,7 +34,7 @@ const B = 0.75;
  * BM25 over subject + body. A matching word is worth more when few emails contain it.
  * Emails sharing no word with the question are left out, so fewer than k hits may come back.
  */
-export function createKeywordRetriever(documents: MessageDocument[]): Retriever {
+export function createKeywordRetriever(documents: MessageDocument[]): SearchRetriever {
   const documentFrequency = new Map<string, number>();
   const indexed = documents.map(({ id, searchText }) => {
     const tokens = tokenize(searchText);

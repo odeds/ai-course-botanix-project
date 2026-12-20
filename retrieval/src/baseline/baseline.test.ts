@@ -2,15 +2,15 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import type { InvestigationRequest, Retriever } from '../shared/contracts.js';
-import { CORPUS_SIZE, InvestigationRequestSchema } from '../shared/request.js';
+import type { RetrieverRequest, SearchRetriever } from '../shared/contracts.js';
+import { CORPUS_SIZE, RetrieverRequestSchema } from '../shared/request.js';
 import { runBaseline } from './baseline.js';
 import { buildDocuments, loadDocuments, textHash, type MessageDocument } from './documents.js';
 import { buildEmbeddingIndex, readEmbeddingIndex, writeEmbeddingIndex } from './embedding-index.js';
 import { createKeywordRetriever, tokenize } from './keyword.js';
-import { createOpenAIEmbedder, listPriceUsd, openAIConfigFromEnv } from './openai.js';
+import { createOpenAIEmbedder, listPriceUsd, embeddingConfigFromEnv, type DocumentEmbedder } from '../shared/openai-embedder.js';
 import { topHits } from './rank.js';
-import { cosine, createVectorRetriever, type DocumentEmbedder } from './vector.js';
+import { cosine, createVectorRetriever } from './vector.js';
 
 const documents = await loadDocuments();
 const ids = (hits: { messageId: string }[]) => hits.map((hit) => hit.messageId);
@@ -50,7 +50,7 @@ describe('documents', () => {
 });
 
 describe('request limits', () => {
-  const parse = (extra: object) => InvestigationRequestSchema.safeParse({ question: 'q', mode: 'keyword', ...extra });
+  const parse = (extra: object) => RetrieverRequestSchema.safeParse({ question: 'q', mode: 'keyword', ...extra });
 
   it('defaults topK to 5 and evidenceLimit to 30', () => {
     expect(parse({}).data).toMatchObject({ topK: 5, evidenceLimit: 30 });
@@ -184,7 +184,7 @@ describe('embedding cache', () => {
   it('ships vectors that match the current emails', async () => {
     const shared = await readEmbeddingIndex();
     expect(Object.keys(shared!.entries)).toHaveLength(CORPUS_SIZE);
-    expect(await buildEmbeddingIndex(documents, createOpenAIEmbedder(openAIConfigFromEnv({})), shared)).toMatchObject({
+    expect(await buildEmbeddingIndex(documents, createOpenAIEmbedder(embeddingConfigFromEnv({})), shared)).toMatchObject({
       embedded: 0,
       reused: CORPUS_SIZE,
     });
@@ -243,7 +243,7 @@ describe('OpenAI embedder', () => {
 
   it('needs a key to embed, but not to reuse vectors that are already there', async () => {
     const fetchFn = respond({});
-    const embedder = createOpenAIEmbedder(openAIConfigFromEnv({}), fetchFn);
+    const embedder = createOpenAIEmbedder(embeddingConfigFromEnv({}), fetchFn);
     await expect(embedder.embed('a')).rejects.toThrow('OPENAI_API_KEY');
 
     const docs = makeDocuments({ A: 'mint' });
@@ -296,14 +296,14 @@ describe('runBaseline', () => {
   });
 
   it('rejects bad limits before searching', async () => {
-    const search = vi.fn<Retriever['search']>();
-    const request: InvestigationRequest = { question, mode: 'keyword', topK: 57, evidenceLimit: 56 };
+    const search = vi.fn<SearchRetriever['search']>();
+    const request: RetrieverRequest = { question, mode: 'keyword', topK: 57, evidenceLimit: 56 };
     await expect(runBaseline(request, { documents, retrievers: { keyword: { search } } })).rejects.toThrow();
     expect(search).not.toHaveBeenCalled();
   });
 
   it('refuses graph mode, a missing retriever and unknown message IDs', async () => {
-    const run = (mode: InvestigationRequest['mode'], retriever?: Retriever) =>
+    const run = (mode: RetrieverRequest['mode'], retriever?: SearchRetriever) =>
       runBaseline({ question, mode }, { documents, retrievers: { keyword: retriever } });
     await expect(run('graph', keyword)).rejects.toThrow('graph mode');
     await expect(run('vector', keyword)).rejects.toThrow('no vector retriever');
@@ -345,7 +345,7 @@ describe('review regression cases', () => {
     } finally { await rm(folder, {recursive:true,force:true}); }
   });
   it.each(['http://api.openai.com/v1','https://other.example/v1','https://api.openai.com/v1?x=1'])('rejects untrusted endpoint %s', baseUrl => {
-    expect(() => openAIConfigFromEnv({ OPENAI_BASE_URL: baseUrl })).toThrow('official HTTPS');
+    expect(() => embeddingConfigFromEnv({ OPENAI_BASE_URL: baseUrl })).toThrow('official HTTPS');
     expect(() => createOpenAIEmbedder({ apiKey:'test',model:'test',baseUrl })).toThrow('official HTTPS');
   });
   it('rejects zero and nonfinite vectors', () => {

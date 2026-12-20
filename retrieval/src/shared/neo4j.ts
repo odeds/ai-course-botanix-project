@@ -7,7 +7,7 @@ export interface Neo4jConfig {
   database: string;
 }
 
-/** Reads connection settings from the environment. No secrets are defaulted. */
+/** Reads connection settings from the environment. No secrets are defaulted. `_USERNAME` is the name in Aura's credentials file. */
 export function neo4jConfigFromEnv(env: NodeJS.ProcessEnv = process.env, prefix = 'NEO4J'): Neo4jConfig {
   const password = env[`${prefix}_PASSWORD`];
   if (!password) {
@@ -15,7 +15,7 @@ export function neo4jConfigFromEnv(env: NodeJS.ProcessEnv = process.env, prefix 
   }
   return {
     uri: env[`${prefix}_URI`] ?? 'bolt://localhost:7687',
-    user: env[`${prefix}_USER`] ?? 'neo4j',
+    user: env[`${prefix}_USER`] ?? env[`${prefix}_USERNAME`] ?? 'neo4j',
     password,
     database: env[`${prefix}_DATABASE`] ?? 'neo4j',
   };

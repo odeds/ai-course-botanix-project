@@ -1,23 +1,10 @@
-import type { Embedder, Retriever } from '../shared/contracts.js';
+import type { SearchRetriever } from '../shared/contracts.js';
+import { validateVector, type DocumentEmbedder } from '../shared/openai-embedder.js';
 import { textHash, type MessageDocument } from './documents.js';
 import type { EmbeddingIndex } from './embedding-index.js';
 import { topHits } from './rank.js';
 
-/** An embedder that says which model it is and can embed many texts in one request. */
-export interface DocumentEmbedder extends Embedder {
-  readonly provider: string;
-  readonly model: string;
-  /** Vectors in the order of `texts`. `tokens` is what the provider billed, or null if it did not say. */
-  embedMany(texts: string[]): Promise<{ vectors: number[][]; tokens: number | null }>;
-}
-
 /** Cosine of the angle between two vectors: 1 = same direction, 0 = unrelated. Vector length is ignored. */
-export function validateVector(vector: number[], dimensions: number): void {
-  if (!Array.isArray(vector) || !Number.isSafeInteger(dimensions) || dimensions < 1 || vector.length !== dimensions) throw new Error('dimension mismatch');
-  if (vector.some(x => !Number.isFinite(x))) throw new Error('nonfinite vector');
-  if (!vector.some(x => x !== 0)) throw new Error('zero vector');
-}
-
 export function cosine(a: number[], b: number[]): number {
   if (a.length !== b.length || !a.length) throw new Error(`dimension mismatch: ${a.length} and ${b.length}`);
   validateVector(a, a.length);
@@ -41,7 +28,7 @@ export function createVectorRetriever(
   documents: MessageDocument[],
   index: EmbeddingIndex,
   embedder: DocumentEmbedder,
-): Retriever {
+): SearchRetriever {
   if (index.provider !== embedder.provider || index.model !== embedder.model) {
     throw new Error(
       `index was built with ${index.provider}/${index.model} but questions would use ` +

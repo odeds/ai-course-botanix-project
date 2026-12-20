@@ -1,5 +1,19 @@
 import { z } from 'zod';
-import { validateVector, type DocumentEmbedder } from './vector.js';
+import type { Embedder } from './contracts.js';
+
+/** An embedder that says which model it is and can embed many texts in one request. */
+export interface DocumentEmbedder extends Embedder {
+  readonly provider: string;
+  readonly model: string;
+  /** Vectors in the order of `texts`. `tokens` is what the provider billed, or null if it did not say. */
+  embedMany(texts: string[]): Promise<{ vectors: number[][]; tokens: number | null }>;
+}
+
+export function validateVector(vector: number[], dimensions: number): void {
+  if (!Array.isArray(vector) || !Number.isSafeInteger(dimensions) || dimensions < 1 || vector.length !== dimensions) throw new Error('dimension mismatch');
+  if (vector.some(x => !Number.isFinite(x))) throw new Error('nonfinite vector');
+  if (!vector.some(x => x !== 0)) throw new Error('zero vector');
+}
 
 const OFFICIAL_BASE = 'https://api.openai.com/v1';
 function officialBase(value: string): string {
@@ -7,14 +21,14 @@ function officialBase(value: string): string {
   return OFFICIAL_BASE;
 }
 
-export interface OpenAIConfig {
+export interface EmbeddingConfig {
   apiKey: string | undefined; // only needed when something has to be embedded
   model: string;
   baseUrl: string;
 }
 
 /** Reads the embedding settings from the environment. A missing key fails only when a request needs it. */
-export function openAIConfigFromEnv(env: NodeJS.ProcessEnv = process.env): OpenAIConfig {
+export function embeddingConfigFromEnv(env: NodeJS.ProcessEnv = process.env): EmbeddingConfig {
   return {
     apiKey: env.OPENAI_API_KEY?.trim() || undefined,
     model: env.EMBEDDING_MODEL?.trim() || 'text-embedding-3-small',
@@ -40,7 +54,7 @@ const EmbeddingResponseSchema = z.object({
 });
 
 /** Questions and emails both go through here, so they always use the same model. */
-export function createOpenAIEmbedder(config: OpenAIConfig, fetchFn: typeof fetch = fetch): DocumentEmbedder {
+export function createOpenAIEmbedder(config: EmbeddingConfig, fetchFn: typeof fetch = fetch): DocumentEmbedder {
   const baseUrl = officialBase(config.baseUrl);
   async function embedMany(texts: string[]) {
     if (!config.apiKey) throw new Error('OPENAI_API_KEY is not set (see .env.example)');

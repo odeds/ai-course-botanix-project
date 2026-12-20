@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { OpenAIProvider, openAIConfigFromEnv } from './openai-provider.js';
+import { openAIConfigFromEnv } from '../shared/openai-structured.js';
+import { OpenAIProvider } from './openai-provider.js';
 import { ExtractionResultSchema } from './schema.js';
 
 const config = { apiKey: 'test-key', model: 'test-model', timeoutMs: 1000, maxOutputTokens: 4096 };
